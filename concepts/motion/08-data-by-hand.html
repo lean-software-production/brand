@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<title>Motion 8 · Data drawn by hand</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../kit/sketchbook.css">
+<link rel="stylesheet" href="../../kit/sketchbook-motion.css">
+<link rel="stylesheet" href="demo.css">
+<script src="../../kit/sketchbook.js" defer></script>
+<script src="../../kit/sketchbook-motion.js" defer></script>
+<script src="bench.js" defer></script>
+<script src="demo.js" defer></script>
+<style>
+  .charts { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5em; margin: .6em 1.5em 0; flex: 1; min-height: 0; }
+  .chart { display: flex; flex-direction: column; position: relative; }
+  .chart h3 { font-family: var(--sk-font-label); font-weight: 400; font-size: 1.55em; color: var(--sk-heading); margin: 0; }
+  .chart p { margin: 0; font-size: 1.15em; color: var(--sk-text); }
+  .chart svg { width: 100%; height: auto; overflow: visible; margin-top: .3em; }
+  .chart text { font-family: var(--sk-font-body); fill: var(--sk-text); font-size: 17px; }
+  .chart text.v { font-size: 20px; fill: var(--sk-ink-title); }
+  .chart text.ax { font-family: var(--sk-font-label); font-size: 15px; }
+  .callout { position: absolute; font-family: var(--sk-font-label); font-size: 1.45em; white-space: nowrap; color: var(--sk-text); }
+  table.nums { border-collapse: collapse; margin: .4em 0; }
+  table.nums th, table.nums td { border-bottom: 1.5px solid color-mix(in oklab, var(--sk-ink) 25%, transparent); padding: .1em .9em .1em 0; text-align: left; font-weight: 400; }
+  table.nums th { font-family: var(--sk-font-label); color: var(--sk-heading); }
+</style>
+</head>
+<body class="demo-page" data-sk="stage">
+<header class="demo-top"><a href="index.html">‹ All demos</a><h1>8 · Data drawn by hand</h1>
+  <p>Two small charts that ink themselves as you talk. Every number is written next to its mark.</p></header>
+
+<div class="demo-frame"><div class="sk-slide sk-paper"><div class="sk-slide-body sk-layer">
+  <h2 class="sk-section" style="margin:0">Five weeks of small steps</h2>
+  <div class="charts">
+    <div class="chart" id="c1">
+      <h3>Examples that hold</h3><p>out of 10, at the end of each week</p>
+      <svg id="bars" viewBox="0 0 470 300" role="img" aria-label="Bar chart: Examples that hold out of 10. Week 1: 2. Week 2: 3. Week 3: 5. Week 4: 8. Week 5: 10."></svg>
+    </div>
+    <div class="chart" id="c2">
+      <h3>Minutes to the first passing Rule</h3><p>from opening the lesson</p>
+      <svg id="line" viewBox="0 0 470 300" role="img" aria-label="Line chart: minutes to the first passing Rule. Week 1: 42. Week 2: 30. Week 3: not measured. Week 4: 12. Week 5: 8."></svg>
+    </div>
+  </div>
+</div></div></div>
+<div class="demo-hud"></div>
+
+<section class="demo-notes">
+  <h2>What this shows</h2>
+  <p>Charts in the brand's hand: a watercolour wash inside a wobbly ink outline, like the icons. Steps: the first three weeks (1), week four (2), week five with its meaning written on it (3), the measurements on the second chart (4), the strokes that join them (5).</p>
+  <h2>Rules these charts follow</h2>
+  <ul>
+    <li><b>Motion never overstates a number.</b> A bar grows from zero to its measured height and stops. An earlier version had a little bounce at the top, which for a moment showed more than 10 out of 10.</li>
+    <li><b>Nothing empty looks like zero.</b> A week's label arrives with its bar, and the second chart's axis arrives with its data. Both baselines are labelled 0.</li>
+    <li><b>The measurements lead, the line follows.</b> Dots and their values come first. The strokes that join them are straight, because a curve would claim to know what happened between two weeks.</li>
+    <li><b>A missing measurement is said in words.</b> Week 3 was not measured, so there is a gap in the line and a note in the gap. No guess is drawn through it.</li>
+    <li><b>The number is always in words, in ink.</b> Colour never carries the meaning alone: the one coral bar arrives with "10 of 10 hold" written on it.</li>
+    <li><b>One idea per chart, one axis each.</b> Two measures get two small charts, never two scales on one.</li>
+  </ul>
+  <h2>The numbers</h2>
+  <table class="nums"><tr><th>Week</th><th>Examples that hold</th><th>Minutes to first passing Rule</th></tr>
+    <tr><td>1</td><td>2</td><td>42</td></tr><tr><td>2</td><td>3</td><td>30</td></tr><tr><td>3</td><td>5</td><td>not measured</td></tr><tr><td>4</td><td>8</td><td>12</td></tr><tr><td>5</td><td>10</td><td>8</td></tr></table>
+  <p><small>Made-up numbers, for the demo.</small></p>
+  <h2>Options to decide</h2>
+  <ul>
+    <li><b>Does a chart belong in the kit?</b> Our lean, and the review's: not yet. Treat this as a one-off. If charts keep coming up, add a small still chart template (fixed scale, readable labels, a table from the same data) and leave the order of reveal to each lesson.</li>
+    <li><b>Bars together or one at a time.</b> Step 1 brings three bars in a quick left-to-right run as one cue. One bar per advance is calmer and slower.</li>
+    <li><b>The pen.</b> An earlier version drew the line with the pen showing. It crossed the whole chart, so it is off. <span class="demo-code">data-pen</span> on the stroke brings it back.</li>
+  </ul>
+</section>
+
+<script>
+// Built while the page is parsed, so the charts exist before the stepper collects its cues.
+(function build() {
+  const INK = '#2a2724', W = 470, base = 250, xs = i => 62 + i * 88;
+  const baseline = extra => `<g ${extra} fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round" filter="url(#sk-wobble-line)"><path d="M26 ${base} L${W - 10} ${base}"/></g><text ${extra} class="ax" x="14" y="${base + 5}" text-anchor="middle">0</text>`;
+  const week = (i, cue) => `<text class="ax" x="${xs(i)}" y="${base + 24}" text-anchor="middle" ${cue}>week ${i + 1}</text>`;
+  // ---- bars: each week's label and value arrive with its bar, so an empty slot never reads as zero
+  const vals = [2, 3, 5, 8, 10], bw = 46, k = 20;
+  const stepOf = i => i < 3 ? 1 : i === 3 ? 2 : 3, delayOf = i => i < 3 ? i * 150 : 0;
+  let wash = '', ink = '', labels = '';
+  vals.forEach((v, i) => {
+    const x = xs(i) - bw / 2, y = base - v * k, d = `M${x} ${base} L${x} ${y + 3} Q${x} ${y} ${x + 3} ${y} L${x + bw - 3} ${y} Q${x + bw} ${y} ${x + bw} ${y + 3} L${x + bw} ${base}`;
+    const at = d2 => `data-step="${stepOf(i)}"${delayOf(i) + d2 ? ` data-delay="${delayOf(i) + d2}"` : ''}`;
+    wash += `<g ${at(0)} data-cue="grow"><path d="${d} Z" fill="${i === 4 ? '#F76C37' : '#039695'}"><title>Week ${i + 1}: ${v} of 10 Examples hold</title></path></g>`;
+    ink += `<g ${at(0)} data-cue="grow"><path d="${d}"/></g>`;
+    labels += week(i, `${at(0)} data-cue="fade"`) + `<text class="v" x="${i === 4 ? xs(i) + 20 : xs(i)}" y="${y - 10}" text-anchor="${i === 4 ? 'end' : 'middle'}" ${at(380)} data-cue="fade">${i === 4 ? '10 of 10 hold' : v}</text>`;
+  });
+  document.getElementById('bars').innerHTML = `<g opacity=".6" filter="url(#sk-chart-wash)" transform="translate(3 3)">${wash}</g>` +
+    `<g fill="none" stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" filter="url(#sk-wobble-line)">${ink}</g>` + baseline('') + labels;
+  // ---- line: the measurements arrive first (dots with their values), then straight strokes join them. Week 3 was not measured, and says so.
+  const mins = [42, 30, null, 12, 8], y = v => base - v * 4.6, pt = i => [xs(i), y(mins[i])];
+  const obs = 'data-step="4" data-cue="fade"';
+  const seg = (a, b) => `<path d="M${pt(a)[0]} ${pt(a)[1]} L${pt(b)[0]} ${pt(b)[1]}"/>`;
+  let marks = '';
+  mins.forEach((v, i) => {
+    marks += week(i, obs);
+    if (v == null) { marks += `<text class="v" ${obs} x="${xs(i)}" y="${y(21) - 4}" text-anchor="middle" style="font-size:17px">not</text><text class="v" ${obs} x="${xs(i)}" y="${y(21) + 15}" text-anchor="middle" style="font-size:17px">measured</text>`; return; }
+    const [px, py] = pt(i);
+    marks += `<g ${obs}><circle cx="${px}" cy="${py}" r="7" fill="#FCF9F3" stroke="${INK}" stroke-width="3" filter="url(#sk-wobble-line)"><title>Week ${i + 1}: ${v} minutes</title></circle></g>` +
+      `<text class="v" ${obs} x="${px + 12}" y="${py - 10}">${v}${i === 0 ? ' minutes' : ''}</text>`;
+  });
+  document.getElementById('line').innerHTML = baseline(obs) +
+    `<g id="stroke" data-step="5" data-cue="draw" data-ms="700" fill="none" stroke="#1F78A8" stroke-width="4.5" stroke-linecap="round" filter="url(#sk-wobble-line)">${seg(0, 1)}${seg(3, 4)}</g>` + marks;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+/* Sketchbook kit, motion: durations, easings and cue styles. Use with sketchbook-motion.js.
+   Source: src/motion/motion.css. Do not edit the copy in kit/. */
+
+/* ---------- the motion rules, as tokens ---------- */
+:root {
+  --sk-quick: 180ms;   /* a tick, a blink, a small settle */
+  --sk-move: 420ms;    /* something arrives or changes */
+  --sk-slow: 900ms;    /* a long stroke: the highlighter, a loop arrow */
+  --sk-ease: cubic-bezier(.3, .7, .4, 1);     /* arrive and settle */
+  --sk-spring: cubic-bezier(.3, 1.5, .5, 1);  /* a small overshoot, for things that land */
+}
+
+/* ---------- figures ---------- */
+sk-person, sk-cat, sk-dog, sk-icon, sk-arrow { display: inline-block; line-height: 0; flex: none; }
+sk-person { height: 9em; aspect-ratio: 246 / 362; }
+sk-cat, sk-dog { height: 4.6em; aspect-ratio: 1; }
+sk-icon { height: 5em; aspect-ratio: 1; }
+sk-person > svg, sk-cat > svg, sk-dog > svg, sk-icon > svg { display: block; width: 100%; height: 100%; overflow: visible; }
+sk-arrow { align-self: center; }
+sk-arrow[kind=loop] { display: block; }
+.sk-panel > sk-icon { height: auto; width: 42%; align-self: center; }
+
+/* ---------- cues: before, arriving, arrived ---------- */
+.sk-off { opacity: 0; pointer-events: none; }
+.sk-in[data-cue-style=appear] { animation: sk-appear var(--sk-move) var(--sk-ease) both; }
+.sk-in[data-cue-style=fade] { animation: sk-fade var(--sk-move) ease both; }
+.sk-in[data-cue-style=pop] { animation: sk-pop 320ms var(--sk-spring) both; transform-origin: var(--sk-origin, 50% 80%); }
+.sk-in[data-cue-style=stamp] { animation: sk-stamp 260ms cubic-bezier(.6, 0, .9, .6) both; }
+.sk-in[data-cue-style=slap] { animation: sk-slap 300ms var(--sk-spring) both; transform-origin: 50% 0; }
+.sk-in[data-cue-style=drop] { animation: sk-drop 380ms var(--sk-spring) both; }
+.sk-in[data-cue-style=left] { animation: sk-left var(--sk-move) var(--sk-ease) both; }
+.sk-in[data-cue-style=right] { animation: sk-right var(--sk-move) var(--sk-ease) both; }
+/* a bar grows to its measured height and stops there: no overshoot, because that would overstate the number */
+.sk-in[data-cue-style=grow] { animation: sk-grow 480ms var(--sk-ease) both; transform-box: fill-box; transform-origin: 50% 100%; }
+.sk-in[data-cue-style=write] { animation: sk-write var(--sk-slow) steps(14, end) both; }
+[data-twos].sk-in { animation-timing-function: steps(5, end); }  /* option: arrive in five drawn frames */
+@keyframes sk-appear { from { opacity: 0; transform: translateY(.4em); } }
+@keyframes sk-fade { from { opacity: 0; } }
+@keyframes sk-pop { from { opacity: 0; transform: scale(.6); } 40% { opacity: 1; } }
+@keyframes sk-stamp { from { opacity: 0; transform: scale(1.7) rotate(-9deg); } 60% { opacity: 1; } }
+@keyframes sk-slap { from { opacity: 0; transform: translateY(-.7em) rotate(-7deg) scale(1.08); } 50% { opacity: 1; } }
+@keyframes sk-drop { from { opacity: 0; transform: translateY(-1em); } 50% { opacity: 1; } }
+@keyframes sk-left { from { opacity: 0; transform: translateX(-1em); } }
+@keyframes sk-right { from { opacity: 0; transform: translateX(1em); } }
+@keyframes sk-grow { from { opacity: 0; transform: scaleY(.02); } 20% { opacity: 1; } }
+@keyframes sk-write { from { clip-path: inset(-.2em 100% -.2em -.2em); } to { clip-path: inset(-.2em -.4em -.2em -.2em); } }
+
+/* words that arrive as they are said: each keeps its place, so nothing reflows */
+.sk-w { display: inline-block; }
+.sk-w-off { opacity: 0; }
+.sk-w-in { animation: sk-word 160ms var(--sk-ease) both; }
+@keyframes sk-word { from { opacity: 0; transform: translateY(.12em); } }
+/* a correction: the better words, written above the struck ones. Leave a line-height of about 1.9 for it. */
+.sk-fix { position: absolute; left: -.1em; bottom: 100%; margin-bottom: -.28em; font-size: .78em; line-height: 1; white-space: nowrap; color: var(--sk-forest-text); font-weight: 400; }
+.sk-fix.sk-fix-right { left: auto; right: -.1em; }
+.sk-struck { text-decoration: none; }
+/* a box that is drawn on: outline first, then what is inside */
+.sk-sketching::before, .sk-sketching::after { opacity: 0 !important; }
+.sk-sketching > :not(.sk-sketch) { visibility: hidden !important; }
+.sk-sketched::before, .sk-sketched::after, .sk-sketched > :not(.sk-sketch) { animation: sk-fade 300ms ease both; }
+.sk-sketched > .sk-sketch { animation: sk-fade 300ms ease reverse both; }
+
+/* highlighter sweep, played by a cue (the kit's .sk-sweep plays as soon as the page loads) */
+.sk-hl { background-position: left center; background-repeat: no-repeat; transition: background-size var(--sk-slow) var(--sk-ease); }
+.sk-hl.sk-hl-off { background-size: 0% 100%; }
+/* meter fill */
+.sk-meter.sk-meter-cue::after { transition: width 800ms var(--sk-ease); }
+.sk-now, .sk-now::after { transition: none !important; }
+
+/* ---------- still mode: every step lands finished ---------- */
+html.sk-still .sk-in, html.sk-still [class*=sk-] { animation: none !important; }
+html.sk-still .sk-hl, html.sk-still .sk-meter::after { transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  html:not(.sk-move) .sk-in { animation: none !important; }
+  html:not(.sk-move) .sk-hl, html:not(.sk-move) .sk-meter::after { transition: none !important; }
+}
+
+/* in a Reveal deck the cue does the arriving, so Reveal's own fragment fade is switched off */
+.reveal .fragment.custom { transition: none; }
+/* match cut between two Reveal slides that share a data-match value */
+html.sk-cut .reveal .slides > section { transition: none !important; }
+

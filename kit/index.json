@@ -338,6 +338,285 @@
     "html": "<div class=\"sk-slide sk-paper\"><div class=\"sk-slide-body\">\n  <h1 class=\"sk-title\" style=\"font-size:2.7em\"><span class=\"sk-burst\"><span class=\"sk-hl\">How to get the agent</span><br><span class=\"sk-hl\">to teach you anything</span></span></h1>\n  <h2 class=\"sk-section\" style=\"font-size:1.7em;margin:.4em 0 .5em\">The learning loop</h2>\n  <div class=\"sk-row\" style=\"font-size:.78em\">\n    <div class=\"sk-panel sk-mustard\">\n  <div class=\"sk-step\"><span class=\"sk-num\">1</span><span class=\"sk-label\">Add sources</span></div>\n  <img src=\"https://lean-software-production.github.io/brand/kit/icons/books.svg\" alt=\"\">\n  <p>books, manuals, transcripts, code</p>\n</div>\n    <svg class=\"sk-arrow\" viewBox=\"0 0 40 20\" aria-hidden=\"true\"><line x1=\"4\" y1=\"10\" x2=\"30\" y2=\"10\" stroke-width=\"4\" stroke-linecap=\"round\" marker-end=\"url(#sk-head)\" filter=\"url(#sk-wobble-line)\"/></svg>\n    <div class=\"sk-panel sk-teal\">\n  <div class=\"sk-step\"><span class=\"sk-num\">2</span><span class=\"sk-label\">Filter + focus</span></div>\n  <img src=\"https://lean-software-production.github.io/brand/kit/icons/magnifier.svg\" alt=\"\">\n  <p>use a lens: <span class=\"sk-em\">“what do I care about?”</span></p>\n</div>\n    <svg class=\"sk-arrow\" viewBox=\"0 0 40 20\" aria-hidden=\"true\"><line x1=\"4\" y1=\"10\" x2=\"30\" y2=\"10\" stroke-width=\"4\" stroke-linecap=\"round\" marker-end=\"url(#sk-head)\" filter=\"url(#sk-wobble-line)\"/></svg>\n    <div class=\"sk-panel sk-forest sk-dashed\">\n  <div class=\"sk-step\"><span class=\"sk-num\">3</span><span class=\"sk-label\">Create new source</span></div>\n  <img src=\"https://lean-software-production.github.io/brand/kit/icons/page-pencil.svg\" alt=\"\">\n  <p>pull out just the parts that matter</p>\n</div>\n    <svg class=\"sk-arrow\" viewBox=\"0 0 40 20\" aria-hidden=\"true\"><line x1=\"4\" y1=\"10\" x2=\"30\" y2=\"10\" stroke-width=\"4\" stroke-linecap=\"round\" marker-end=\"url(#sk-head)\" filter=\"url(#sk-wobble-line)\"/></svg>\n    <div class=\"sk-panel sk-coral\">\n  <div class=\"sk-step\"><span class=\"sk-num\">4</span><span class=\"sk-label\">Create a projection</span></div>\n  <img src=\"https://lean-software-production.github.io/brand/kit/icons/headphones.svg\" alt=\"\">\n  <p>audio summary, infographic, quiz</p>\n</div>\n    <svg class=\"sk-arrow\" viewBox=\"0 0 40 20\" aria-hidden=\"true\"><line x1=\"4\" y1=\"10\" x2=\"30\" y2=\"10\" stroke-width=\"4\" stroke-linecap=\"round\" marker-end=\"url(#sk-head)\" filter=\"url(#sk-wobble-line)\"/></svg>\n    <div class=\"sk-panel sk-blue\">\n  <div class=\"sk-step\"><span class=\"sk-num\">5</span><span class=\"sk-label\">Validate + iterate</span></div>\n  <img src=\"https://lean-software-production.github.io/brand/kit/icons/checklist.svg\" alt=\"\">\n  <p>teach back, quiz me, spaced repetition</p>\n</div>\n  </div>\n  <div style=\"margin:0 7% 0 7%\"><svg class=\"sk-loop\" viewBox=\"0 0 1000 70\" aria-hidden=\"true\"><path d=\"M960 6 C 950 50, 820 54, 500 54 C 180 54, 50 50, 40 8\" fill=\"none\" stroke-width=\"5\" stroke-linecap=\"round\" marker-end=\"url(#sk-head)\" filter=\"url(#sk-wobble-soft)\"/></svg></div>\n  <div style=\"display:flex;align-items:center;justify-content:center;gap:1.5em;margin-top:-.6em\">\n    <div class=\"sk-ribbon\" style=\"font-size:1.3em\"><img src=\"https://lean-software-production.github.io/brand/kit/icons/car.svg\" alt=\"\"><span class=\"sk-kicker\">Insight:</span> “I want to learn a book while driving.”</div>\n    <img src=\"https://lean-software-production.github.io/brand/kit/characters/learner.svg\" alt=\"\" style=\"height:6.2em;margin-top:.6em\">\n  </div>\n</div></div>"
   },
   {
+    "kind": "motion",
+    "name": "Words that arrive as you say them",
+    "about": "The words of a line appear one after another, each in its own place, a little ahead of your voice. Use it for the sentence you are saying now. data-pace sets the speed in milliseconds a word; data-times takes each word's time in seconds from a transcript.",
+    "html": "<p style=\"font-size:1.6em;margin:0\" data-step=\"1\" data-cue=\"say\">A foreman reads the plan and hands out the work.</p>"
+  },
+  {
+    "kind": "motion",
+    "name": "Ink mark",
+    "about": "A pen mark drawn over any words: underline, double, circle, box, strike, cross, tick, burst, bracket, bracketR or scribble (the highlighter). Mark the word you are saying, when you say it, and use one mark per phrase. Coral means look here, blue is a label, forest means done: set data-colour. Add data-pen to show the pen, at most once per slide.",
+    "html": "<p style=\"font-size:1.6em;margin:0;line-height:1.9\">Does the page <b id=\"ex-load\" style=\"font-weight:400\">load in two seconds</b>?</p>\n<p style=\"font-size:1.6em;margin:0 0 0 1.4em;line-height:1.9\"><b id=\"ex-yes\" style=\"font-weight:400\">Measured: 1.4 seconds</b></p>\n<i data-step=\"1\" data-cue=\"mark\" data-for=\"#ex-load\" data-mark=\"circle\"></i>\n<i data-step=\"2\" data-cue=\"mark\" data-for=\"#ex-yes\" data-mark=\"tick\"></i>"
+  },
+  {
+    "kind": "motion",
+    "name": "Correction",
+    "about": "Strikes a word and writes the better words above it. Use it to turn a vague word into one that can be checked. Give the line a line-height of about 1.9 so the new words have room.",
+    "html": "<p style=\"font-size:1.6em;margin:.9em 0 0;line-height:1.9\">The tests should run <b id=\"ex-often\" style=\"font-weight:400\">often</b>.</p>\n<i data-step=\"1\" data-cue=\"correct\" data-for=\"#ex-often\" data-text=\"after every change\"></i>"
+  },
+  {
+    "kind": "motion",
+    "name": "Box that draws itself",
+    "about": "The outline of a panel or bubble is drawn in one pen stroke, then what is inside appears. Use it to build a diagram as you explain it: box, arrow, box.",
+    "html": "<div class=\"sk-panel sk-mustard\" data-step=\"1\" data-cue=\"sketch\" style=\"width:11em\"><span class=\"sk-label\">Work order</span><p>what done looks like</p></div>"
+  },
+  {
+    "kind": "motion",
+    "name": "Arrow between two things",
+    "about": "A hand-drawn arrow from one element to another, with an optional label. data-head=\"both\" points both ways, data-bend curves it, data-from and data-side choose the edges (left, right, top, bottom). A second cue, flow, sends a page, a parcel or a dot along it once, to show which way things go.",
+    "html": "<div style=\"display:flex;justify-content:space-between;align-items:center;margin:1.6em .5em .6em\">\n  <div class=\"sk-panel sk-mustard\" id=\"ex-spec\" style=\"width:6.5em;padding:.5em 1em\"><span class=\"sk-label\">Spec</span></div>\n  <div class=\"sk-panel sk-teal\" id=\"ex-build\" style=\"width:6.5em;padding:.5em 1em\"><span class=\"sk-label\">Build</span></div>\n</div>\n<i data-step=\"1\" data-cue=\"connect\" data-name=\"ex\" data-for=\"#ex-spec\" data-to=\"#ex-build\" data-label=\"hand over\" data-bend=\"-.16\"></i>\n<i data-step=\"2\" data-cue=\"flow\" data-for=\".sk-c-ex\" data-kind=\"page\"></i>"
+  },
+  {
+    "kind": "motion",
+    "name": "Arriving on an advance",
+    "about": "Any element with data-step stays off the slide until that advance, then rises in. data-cue=\"fade\" fades it in instead, and data-cue=\"grow\" grows a chart bar to its height with no overshoot, so it never overstates the number. One thing per advance.",
+    "html": "<div class=\"sk-ribbon\" data-step=\"1\" data-cue=\"fade\" style=\"font-size:1.1em\"><span class=\"sk-kicker\">Then:</span> the next Rule.</div>"
+  },
+  {
+    "kind": "motion",
+    "name": "Highlighter and meter on cue",
+    "about": "sweep draws the highlighter across a .sk-hl when you advance. fill moves a .sk-meter to a new value. Keep the count in words beside the meter.",
+    "html": "<p style=\"font-size:1.5em;margin:0 0 .6em\">Small steps keep you <span class=\"sk-hl\" id=\"ex-hl\">sure-footed</span>.</p>\n<div style=\"display:flex;align-items:center;gap:.8em;font-size:1.2em\"><div class=\"sk-meter\" id=\"ex-meter\" role=\"progressbar\" aria-label=\"Examples that hold\" aria-valuemin=\"0\" aria-valuemax=\"10\" aria-valuenow=\"3\" style=\"--sk-value:30%;width:9em\"></div><span>Examples that hold</span></div>\n<i data-step=\"1\" data-cue=\"sweep\" data-for=\"#ex-hl\"></i>\n<i data-step=\"2\" data-cue=\"fill\" data-for=\"#ex-meter\" data-value=\"70%\" data-now=\"7\"></i>"
+  },
+  {
+    "kind": "motion",
+    "name": "Person who acts",
+    "about": "<sk-person who=\"…\"> is a kit person who can move: learner, explainer, waver, coffee or pointer. Actions: think, point, pointLow, nod, wave, sip, idea, cheer, shrug. A character stands for someone (the owner, the learner), acts once per advance, and never while there is something to read. Add idle for a blink now and then at rest; add flip to face the other way. Holding a mug or a book limits which actions fit.",
+    "html": "<sk-person who=\"waver\" id=\"ex-anna\" idle style=\"height:11em\"></sk-person>\n<sk-person who=\"pointer\" id=\"ex-bo\" prop=\"none\" style=\"height:11em\"></sk-person>\n<i data-step=\"1\" data-cue=\"act\" data-for=\"#ex-anna\" data-act=\"wave\"></i>\n<i data-step=\"2\" data-cue=\"act\" data-for=\"#ex-bo\" data-act=\"think\"></i>"
+  },
+  {
+    "kind": "motion",
+    "name": "Icon that does one small thing",
+    "about": "<sk-icon name=\"…\"> is a kit icon with its parts kept apart. Sixteen icons have one action each that says what the icon means (see the actions listed in index.json), and every icon can draw: it sketches itself on, ink first, then the wash. Icons explain a step better than people do.",
+    "html": "<sk-icon name=\"lightbulb\" id=\"ex-bulb\" style=\"height:7em\"></sk-icon>\n<sk-icon name=\"checklist\" id=\"ex-list\" style=\"height:7em\"></sk-icon>\n<sk-icon name=\"books\" id=\"ex-books\" style=\"height:7em\"></sk-icon>\n<i data-step=\"1\" data-cue=\"icon\" data-for=\"#ex-bulb\" data-act=\"on\"></i>\n<i data-step=\"2\" data-cue=\"icon\" data-for=\"#ex-list\" data-act=\"tick\"></i>\n<i data-step=\"3\" data-cue=\"icon\" data-for=\"#ex-books\" data-act=\"draw\"></i>"
+  },
+  {
+    "kind": "motion",
+    "name": "Cat and dog",
+    "about": "<sk-cat> and <sk-dog> are extras: one animal moment in a deck at most, never carrying meaning. Cat: swish, blink, ear, look, wake. Dog: wag, tilt, blink, pant.",
+    "html": "<sk-dog id=\"ex-dog\" style=\"height:7em\"></sk-dog>\n<sk-cat id=\"ex-cat\" pose=\"asleep\" style=\"height:7em\"></sk-cat>\n<i data-step=\"1\" data-cue=\"act\" data-for=\"#ex-dog\" data-act=\"wag\"></i>\n<i data-step=\"2\" data-cue=\"act\" data-for=\"#ex-cat\" data-act=\"wake\"></i>"
+  },
+  {
+    "kind": "motion",
+    "name": "A page that steps",
+    "about": "The smallest whole page. data-sk=\"stage\" on the body starts the stepper: → and ← step, r replays a step, m turns still mode on (no movement, same content), and #step=3 opens at a step. Give cues data-at=\"8.8\" (seconds) and ?play in the address plays them in time; an <audio data-sk-track> on the page drives them from a recording. In a Reveal deck, use class=\"fragment custom\" with a data-fragment-index in place of data-step, and call SK.reveal(Reveal) before Reveal.initialize.",
+    "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>One Rule at a time</title>\n<link rel=\"stylesheet\" href=\"https://lean-software-production.github.io/brand/kit/sketchbook.css\">\n<link rel=\"stylesheet\" href=\"https://lean-software-production.github.io/brand/kit/sketchbook-motion.css\">\n<script src=\"https://lean-software-production.github.io/brand/kit/sketchbook.js\" defer></script>\n<script src=\"https://lean-software-production.github.io/brand/kit/sketchbook-motion.js\" defer></script>\n</head>\n<body data-sk=\"stage\">\n<div class=\"sk-slide sk-paper\" data-sk-advance><div class=\"sk-slide-body sk-layer\">\n  <h1 class=\"sk-title\"><span class=\"sk-hl\">Check the work</span></h1>\n  <p style=\"font-size:2em\" data-step=\"1\" data-cue=\"say\">Does the software <b id=\"w\" style=\"font-weight:400\">do that</b>?</p>\n  <i data-step=\"2\" data-cue=\"mark\" data-for=\"#w\" data-mark=\"circle\"></i>\n</div></div>\n</body>\n</html>"
+  },
+  {
+    "kind": "action",
+    "name": "think",
+    "for": "person",
+    "about": "Hand to the chin, working it out, and stays that way. Use it when a question is put to the learners.",
+    "needs": "a free hand"
+  },
+  {
+    "kind": "action",
+    "name": "point",
+    "for": "person",
+    "about": "Points across at something and stays pointing. Look over here.",
+    "needs": "a free hand"
+  },
+  {
+    "kind": "action",
+    "name": "pointLow",
+    "for": "person",
+    "about": "Points down and across at something and stays pointing. Look down there.",
+    "needs": "a free hand"
+  },
+  {
+    "kind": "action",
+    "name": "nod",
+    "for": "person",
+    "about": "Two small nods. Yes, agreed, that holds.",
+    "needs": "nothing"
+  },
+  {
+    "kind": "action",
+    "name": "wave",
+    "for": "person",
+    "about": "A wave with an open hand. Hello, welcome, goodbye: good for the moment a person arrives.",
+    "needs": "a free hand"
+  },
+  {
+    "kind": "action",
+    "name": "sip",
+    "for": "person",
+    "about": "Sips from the mug and lowers it. A pause, a break.",
+    "needs": "the mug"
+  },
+  {
+    "kind": "action",
+    "name": "idea",
+    "for": "person",
+    "about": "A finger goes up, and stays up. A tip or an insight. It reads as pointing up, so put what it is about above the person.",
+    "needs": "a free hand"
+  },
+  {
+    "kind": "action",
+    "name": "cheer",
+    "for": "person",
+    "about": "Both arms up and two little bobs, never a jump. A win worth marking: it is big, so use it rarely.",
+    "needs": "both hands free"
+  },
+  {
+    "kind": "action",
+    "name": "shrug",
+    "for": "person",
+    "about": "Shoulders up, palms turned up, head to one side. Not sure yet, who knows, and that is fine.",
+    "needs": "both hands free"
+  },
+  {
+    "kind": "action",
+    "name": "swish",
+    "for": "cat",
+    "about": "One slow swish of the tail."
+  },
+  {
+    "kind": "action",
+    "name": "blink",
+    "for": "cat",
+    "about": "A slow blink."
+  },
+  {
+    "kind": "action",
+    "name": "ear",
+    "for": "cat",
+    "about": "An ear twitches. Something caught its attention."
+  },
+  {
+    "kind": "action",
+    "name": "look",
+    "for": "cat",
+    "about": "Tilts its head at something, both eyes open, and stays looking."
+  },
+  {
+    "kind": "action",
+    "name": "wake",
+    "for": "cat",
+    "about": "An ear twitches, then the eyes open. Start it asleep with pose=\"asleep\"."
+  },
+  {
+    "kind": "action",
+    "name": "wag",
+    "for": "dog",
+    "about": "A happy wag of the tail."
+  },
+  {
+    "kind": "action",
+    "name": "tilt",
+    "for": "dog",
+    "about": "Tilts its head the other way and stays. A question."
+  },
+  {
+    "kind": "action",
+    "name": "blink",
+    "for": "dog",
+    "about": "One blink."
+  },
+  {
+    "kind": "action",
+    "name": "pant",
+    "for": "dog",
+    "about": "Tongue out, in, out."
+  },
+  {
+    "kind": "action",
+    "name": "on",
+    "for": "icon lightbulb",
+    "about": "The bulb comes on: an idea lands."
+  },
+  {
+    "kind": "action",
+    "name": "turn",
+    "for": "icon gear",
+    "about": "One click round: the system moves a step."
+  },
+  {
+    "kind": "action",
+    "name": "grow",
+    "for": "icon sprout",
+    "about": "Grows out of the pot: progress, starting small."
+  },
+  {
+    "kind": "action",
+    "name": "tick",
+    "for": "icon checklist",
+    "about": "The ticks go on one at a time: steps done."
+  },
+  {
+    "kind": "action",
+    "name": "scan",
+    "for": "icon robot-scan",
+    "about": "Looks at the page and marks the line it has read."
+  },
+  {
+    "kind": "action",
+    "name": "report",
+    "for": "icon robot-report",
+    "about": "The speech bubble pops up with its tick: the result is in."
+  },
+  {
+    "kind": "action",
+    "name": "steam",
+    "for": "icon mug",
+    "about": "Steam curls up: a warm welcome, a break."
+  },
+  {
+    "kind": "action",
+    "name": "search",
+    "for": "icon magnifier",
+    "about": "The lens slides down the lines and stops on the one that matters."
+  },
+  {
+    "kind": "action",
+    "name": "fit",
+    "for": "icon puzzle",
+    "about": "The second piece slides in and clicks."
+  },
+  {
+    "kind": "action",
+    "name": "settle",
+    "for": "icon compass",
+    "about": "The needle swings a little and settles: finding the way."
+  },
+  {
+    "kind": "action",
+    "name": "play",
+    "for": "icon headphones",
+    "about": "The sound bars bounce, then rest."
+  },
+  {
+    "kind": "action",
+    "name": "reply",
+    "for": "icon chat",
+    "about": "A beat of typing, then the reply pops in."
+  },
+  {
+    "kind": "action",
+    "name": "type",
+    "for": "icon laptop",
+    "about": "Lines of code appear on the screen."
+  },
+  {
+    "kind": "action",
+    "name": "write",
+    "for": "icon page-pencil",
+    "about": "The pencil writes one more line."
+  },
+  {
+    "kind": "action",
+    "name": "stack",
+    "for": "icon books",
+    "about": "One more book lands on the stack: sources adding up."
+  },
+  {
+    "kind": "action",
+    "name": "stick",
+    "for": "icon sticky-note",
+    "about": "One more line goes on the note: a thought captured."
+  },
+  {
     "kind": "colour",
     "name": "mustard",
     "hex": "#EEA306",

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<title>Motion 7 · The cat and the dog as slide companions</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../kit/sketchbook.css">
+<link rel="stylesheet" href="../../kit/sketchbook-motion.css">
+<link rel="stylesheet" href="demo.css">
+<script src="../../kit/sketchbook.js" defer></script>
+<script src="../../kit/sketchbook-motion.js" defer></script>
+<script src="bench.js" defer></script>
+<script src="demo.js" defer></script>
+<style>
+  .row3 { font-size: .86em; margin: 4.2em 5em 0; position: relative; }
+  .perch { position: absolute; left: 50%; bottom: calc(100% - .55em); transform: translateX(-50%); height: 5.6em; z-index: 2; }
+  .foot { display: flex; align-items: flex-end; gap: 1em; margin: auto 1.5em 0; }
+  .paws { position: absolute; display: flex; gap: .7em; align-items: flex-end; }
+  .paw.sk-off { opacity: 0; }
+  .paw { width: 1.5em; height: 1.5em; color: color-mix(in oklab, var(--sk-slate) 75%, var(--sk-paper)); }
+  .paw:nth-child(odd) { translate: 0 -.7em; rotate: 14deg; }
+  .paw:nth-child(even) { rotate: -10deg; }
+  .places { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2em; margin: .8em 0; }
+  .place { border-radius: 8px; padding: 1em; min-height: 11em; position: relative; overflow: hidden; box-shadow: 0 2px 0 color-mix(in oklab, var(--sk-ink) 16%, transparent); }
+  .place b { font-family: var(--sk-font-label); font-weight: 400; color: var(--sk-heading); font-size: 1.2em; display: block; }
+  @media (max-width: 800px) { .places { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="demo-page" data-sk="stage">
+<header class="demo-top"><a href="index.html">‹ All demos</a><h1>7 · The cat and the dog as slide companions</h1>
+  <p>Small, at the edge, and still until their one moment. Press <kbd>→</kbd> four times.</p></header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="paw" viewBox="0 0 40 40"><g fill="currentColor" filter="url(#sk-wobble)"><ellipse cx="20" cy="27" rx="9" ry="7.5"/><ellipse cx="8" cy="17" rx="3.6" ry="4.6"/><ellipse cx="16" cy="10" rx="3.6" ry="4.8"/><ellipse cx="25" cy="10" rx="3.6" ry="4.8"/><ellipse cx="33" cy="17" rx="3.6" ry="4.6"/></g></symbol>
+</defs></svg>
+
+<div class="demo-frame"><div class="sk-slide sk-paper"><div class="sk-slide-body sk-layer">
+  <h1 class="sk-title" style="font-size:2.7em"><span class="sk-hl">Stuck? Three things to try</span></h1>
+  <div class="sk-row row3">
+    <div class="sk-panel sk-mustard" data-step="1" data-cue="fade">
+      <div class="sk-step"><span class="sk-num">1</span><span class="sk-label">Read what it saw</span></div>
+      <sk-icon name="magnifier"></sk-icon><p>the check tells you <span class="sk-em">what it found</span></p>
+    </div>
+    <div class="sk-panel sk-teal" data-step="2" data-cue="fade" style="position:relative">
+      <div class="sk-step"><span class="sk-num">2</span><span class="sk-label">Ask for a smaller step</span></div>
+      <sk-icon name="puzzle"></sk-icon><p>one piece, <span class="sk-em">then the next</span></p>
+
+    </div>
+    <div class="sk-panel sk-forest" data-step="3" data-cue="fade">
+      <div class="sk-step"><span class="sk-num">3</span><span class="sk-label">Take a break</span></div>
+      <sk-icon name="mug" id="mug"></sk-icon><p>it's hard. <span class="sk-em">That's normal.</span></p>
+    </div>
+  </div>
+  <div class="foot">
+    <sk-dog id="dog" style="height:6.4em"></sk-dog>
+    <div class="sk-ribbon" style="font-size:1.4em;margin-bottom:1.1em" data-step="4" data-cue="fade"><span class="sk-tick" role="img" aria-label="passed"></span> <span class="sk-kicker">Check passed.</span> That's your first Rule passing.</div>
+  </div>
+  <i data-step="4" data-cue="act" data-for="#dog" data-act="wag" data-delay="250"></i>
+</div></div></div>
+<div class="demo-hud"></div>
+
+<section class="demo-notes">
+  <h2>What this shows</h2>
+  <p>The kit says characters are supporting cast, kept small and at the edge. So the dog gets the smallest part in the whole set: it sits in the corner while three tips fade in, with no travel, and wags once when the check passes (step 4). The wag rides along with the news it is celebrating, so it costs no extra click. Skip it and the slide still says everything.</p>
+  <h2>What was cut after review, and what is left to try</h2>
+  <p>The first version had four animal moments on one slide: steam from the mug, the cat waking on top of the middle panel, the wag, and a trail of paw prints. Each asked for a click after the tips were already readable, the cat sat right under the title and pulled eyes to the middle, and the prints appeared across the slide from a dog that had not moved. They are below so you can judge them yourself.</p>
+  <div class="places">
+    <div class="place sk-paper"><b>Perched (cut for live slides)</b>on top of a panel. Charming, and it sits in the reading path.<sk-cat pose="asleep" style="position:absolute;right:1em;bottom:-.3em;height:6.5em" id="p1"></sk-cat></div>
+    <div class="place sk-paper"><b>Peeking (cut)</b>half hidden behind an edge. The crop hides what the animal does.<sk-dog style="position:absolute;right:1.2em;bottom:-4.2em;height:8.5em" id="p2"></sk-dog></div>
+    <div class="place sk-paper"><b>At the edge (kept)</b>small, in a bottom corner. The reading order stays clear.<sk-cat flip style="position:absolute;left:.6em;bottom:.2em;height:4.6em" id="p3"></sk-cat>
+      <span class="paws" style="right:.8em;bottom:.8em"><svg class="paw"><use href="#paw"/></svg><svg class="paw"><use href="#paw"/></svg><svg class="paw"><use href="#paw"/></svg></span></div>
+  </div>
+  <p>Try each action:
+    <button class="sk-btn sk-secondary" style="font-size:.9em" data-a="wake" data-t="#p1">cat: wake up</button><button class="sk-btn sk-secondary" style="font-size:.9em" data-a="swish" data-t="sk-cat">cat: tail swish</button><button class="sk-btn sk-secondary" style="font-size:.9em" data-a="blink" data-t="#p3">cat: slow blink</button><button class="sk-btn sk-secondary" style="font-size:.9em" data-a="ear" data-t="sk-cat">cat: ear twitch</button>
+    <button class="sk-btn sk-secondary" style="font-size:.9em" data-a="wag" data-t="sk-dog">dog: wag</button><button class="sk-btn sk-secondary" style="font-size:.9em" data-a="tilt" data-t="sk-dog">dog: head tilt</button><button class="sk-btn sk-secondary" style="font-size:.9em" data-a="pant" data-t="sk-dog">dog: pant</button>
+    <button class="sk-btn sk-secondary" style="font-size:.9em" data-x="paws">paw prints</button><button class="sk-btn sk-secondary" style="font-size:.9em" data-x="steam">steam</button> <sk-icon name="mug" id="cutmug" style="height:3.4em;vertical-align:middle"></sk-icon></p>
+  <h2>Options to decide</h2>
+  <ul>
+    <li><b>The rule we landed on.</b> At most one animal moment per slide, at the edge, tied to something that just happened on the slide, and in the same advance as that thing. Not on every slide.</li>
+    <li><b>Is the cat waking worth a slide of its own?</b> It is the most charming thing in the set. It might earn a place on a break slide or the last slide, where there is nothing else to read.</li>
+    <li><b>The dog's tail marks.</b> The kit's still dog has two little motion lines by its tail. Here they only show during the wag, so a resting dog looks at rest. That is a small change to a kit drawing, so it is yours to approve.</li>
+  </ul>
+</section>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelector('.demo-notes').addEventListener('click', e => {
+    const b = e.target.closest('button[data-a]');
+    // reset first, so "wake up" starts asleep every time
+    if (b) document.querySelectorAll(b.dataset.t[0] === '#' ? b.dataset.t : '.places ' + b.dataset.t).forEach(p => { if (p.actions[b.dataset.a]) { p.reset(); p.play(b.dataset.a); } });
+    const x = e.target.closest('button[data-x]');
+    if (x && x.dataset.x === 'steam') { const m = document.getElementById('cutmug'); m.prep('steam'); setTimeout(() => m.play('steam'), SK.isStill() ? 0 : 250); }
+    if (x && x.dataset.x === 'paws') document.querySelectorAll('.places .paw').forEach((p, i) => { p.dataset.cue = 'stamp'; SK.prep(p); setTimeout(() => SK.show(p), SK.isStill() ? 0 : 250 + i * 170); });
+  });
+});
+</script>
+</body>
+</html>

@@ -14,6 +14,24 @@ We design for light mode only: ink text on a paper page. The [bb theme](bb-theme
 
 Keep drawings easy to read at small sizes. Objects can overlap, but the object in front must hide the outlines behind it. Avoid visible lines crossing through another object; simplify the composition if the overlap gets cluttered.
 
+## Motion
+
+A little movement, used the way a teacher uses a pen: to point at one idea at the moment you say it. Agreed on 30 November 2026, after David, Matt and Aldric each reviewed the first sketches.
+
+- **Motion happens only when the presenter advances.** One thing per advance. It plays once and stops.
+- **Every movement starts and ends on a finished drawing,** so a slide is right standing still, printed, or stepped backwards.
+- **Still mode is always there.** The presenter can turn movement off, and the page follows the "reduce motion" setting. The content is the same either way.
+- **Small travel only.** Nothing crosses the slide, zooms, flashes, or bounces more than once.
+- **Motion never overstates a number.** A bar grows to its height and stops.
+- **Nothing loops, with one exception:** a living diagram that is alone on its slide may keep running until the next advance. A person at rest may blink now and then.
+
+Reach for ink and words first, arrows and boxes next, and a character only when it stands for someone.
+
+- **Ink and words.** Mark the word you are saying, when you say it. One mark per phrase. A correction is struck through and rewritten above. The pen shows at most once per slide. Words arrive a little ahead of the voice, never behind it.
+- **Characters.** A character stands for someone: the owner, the learner, the reviewer. The robot is the agent; a person is a person. One character acts per advance, and never while there is something to read. At most two on a slide. The cat and the dog are extras: one moment in a deck at most.
+
+How to use the pieces is in the [kit](kit/README.md#motion). Choices not yet made are in [TODO.md](TODO.md).
+
 ## Voice and tone
 
 We sound like a friendly, experienced colleague sitting next to you.
@@ -37,10 +55,11 @@ We sound like a friendly, experienced colleague sitting next to you.
 ## What's in this repo
 
 - [Brand guidelines deck](index.html): open in a browser and use the arrow keys. Published to GitHub Pages on every push to `main`.
-- [Sketchbook kit](kit/): reusable CSS, icons and characters. [Browse the gallery](kit/index.html) or [read how to use it](kit/README.md).
+- [Sketchbook kit](kit/): reusable CSS, icons, characters and motion. [Browse the gallery](kit/index.html) or [read how to use it](kit/README.md).
 - [bb theme](bb-theme/sketchbook/theme.css): the brand's paper, ink, teal and handwriting for the bb app. Copy `bb-theme/sketchbook/` into the folder `bb theme dir` prints, then run `bb theme set sketchbook`.
 - [Software factory hero concepts](concepts/software-factory/index.html): three homepage illustration directions, with SVG and PNG downloads. The selected open workshop has [three further variations](concepts/software-factory/workshop-variations/index.html).
 - [Zoom waiting-room welcome](formats/zoom-waiting-room/welcome.jpg): a generic welcome with the recording warning, 1600 × 800. Upload the JPG; Zoom rejected the PNG. Edit [welcome.html](formats/zoom-waiting-room/welcome.html) and export it again at 2× to change it.
+- [Motion demos](concepts/motion/index.html): the thirteen sketches the kit's motion came from, including a living factory diagram that is still a prototype.
 - [Decisions still to make](TODO.md).
 - [Contributor guide](CONTRIBUTING.md): how to change the kit.
 

@@ -64,3 +64,31 @@ If a slide needs something specific that the kit won't reuse, you can still draw
 ## A new layout piece (CSS)
 
 Layout pieces are the building blocks like panels, bubbles and ribbons, and they live in the `sketchbook.css` section of `src/build_kit.py`. Class names start with `sk-`. Take colours from the role tokens (`--sk-page`, `--sk-text`, `--sk-heading`, the `-text` colours and so on), and never add new colours. A new role goes in `ROLES`. A colour inside a data-URI can't follow a token, so use the SVG as a `mask` and paint it with `background-color`. Add it to `SNIPPETS` in the same file, which puts it in both the gallery and `kit/index.json`, and to the table in `kit/README.md`.
+
+## Motion
+
+The kit's motion is `kit/sketchbook-motion.css` and `kit/sketchbook-motion.js`. The same command builds them, from hand-written source in `src/motion/` (`motion.css`, `figures.js`, `core.js`) and from data in the Python files, so the still images and the moving figures share one source:
+
+- **People:** their looks and shared shapes (`SHAPES`), the resting pose (`REST`), named poses (`POSES`) and what each action says (`ACTIONS`) are in `src/characters.py`.
+- **Cat and dog:** `MOTION` in `src/animals.py`.
+- **Icons:** the parts are `ICONS`; each icon's one action is described in `ACTS` in `src/icons.py`.
+- **How things move** is in `src/motion/figures.js`, under the same names. The build stops if a description has no movement or a movement has no description.
+
+After any change, rebuild and run the check in a real browser before you commit:
+
+```sh
+python3 src/build_kit.py
+node src/check_motion.cjs      # needs Playwright; CHROME=/path/to/chromium uses a browser already installed
+```
+
+Then open `kit/index.html`, press "Play it" on what you changed, and look at it again with still mode on.
+
+**Add a pose and an action for a person.** Add the pose to `POSES` in `characters.py`, naming only what differs from `REST`: `R` and `L` are the front and back arm (two curve handles, then the wrist), plus small numbers such as `tilt`, `look`, `finger`, `palm`. Add a line to `ACTIONS` saying what it means and what the person needs. Then add the action to `PERSON_ACTIONS` in `figures.js`: a few `await p.to('pose', ms)` and `await p.hold(ms)` lines. An action that holds its last pose sets `end: 'stay'` and `endPose`. Check it on all five people, flipped, at about 150 px tall, in still mode, and by starting another action half-way through.
+
+**Add an icon action.** Describe it in `ACTS` in `icons.py`, then add it to `ICON_ACTS` in `figures.js`. An action addresses parts by their place in the icon's list (`.i2` is the third part, `.s1` its second stroke), so if you reorder an icon's parts, update its action. One action per icon, and it should show what the icon means.
+
+**Add a cue** (a new thing a slide can ask for). Write it in `src/motion/core.js`: its "before" state in `SK.prep`, how it plays in `SK.show`, and what it looks like when `instant` is true. Style it in `motion.css`. Then add an entry to `MOTION` in `build_kit.py` with a snippet that works as it stands, which puts it in the gallery and in `kit/index.json`, and a row to the "What to reach for" table in `kit/README.md`.
+
+**Every cue must land finished.** Still mode, stepping backwards and print all show the end state with no movement, so decide what that drawing is first.
+
+New motion rules, like new colours, are for a person to decide. Things tried and not yet in the kit live in `concepts/motion/` (`bench.js` holds the actions that were left out, with the reason beside each: whoa, blink, talk, glance and turn page).

@@ -8,7 +8,9 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
 <link rel="stylesheet" href="kit/sketchbook.css">
+<link rel="stylesheet" href="kit/sketchbook-motion.css">
 <script src="kit/sketchbook.js" defer></script>
+<script src="kit/sketchbook-motion.js" defer></script>
 <style>
   /* Deck = kit pieces on paper. The slide is 1600×900; reveal scales it to fit. */
   html, body, .reveal-viewport { background: var(--sk-paper); }
@@ -23,6 +25,16 @@
   .reveal .progress { color: var(--sk-mustard); height: 5px; }
   .reveal .controls { color: var(--sk-deep-teal); }
   .reveal .slide-number { background: transparent; color: var(--sk-deep-teal); font-family: var(--sk-font-label); font-size: 20px; }
+  /* motion slides */
+  .say { font-size: 2.1em; line-height: 1.9; margin: .2em 0 0 .6em; color: var(--sk-body-text); }
+  .say b, .chain b { font-weight: 400; }
+  .chain { display: flex; justify-content: space-between; align-items: stretch; margin: 2.2em 3em 0; font-size: 1.3em; }
+  .chain .sk-panel { width: 21%; padding: .7em .9em .8em; gap: .25em; }
+  .cast { display: flex; align-items: flex-end; justify-content: space-around; margin-top: .6em; }
+  .cast figure { margin: 0; text-align: center; font-family: var(--sk-font-label); font-size: 1.3em; color: var(--sk-deep-teal); }
+  .cast sk-person { height: 300px; } .cast sk-icon { height: 190px; }
+  .stillbar { position: fixed; left: 14px; bottom: 12px; z-index: 30; font-family: var(--sk-font-label); font-size: 17px; color: var(--sk-deep-teal); display: flex; gap: .4em; align-items: center; }
+  @media print { .stillbar { display: none; } }
   .repo-icon { width: 1.4em; height: 1.4em; flex: none; }
 
   .kicker { font-family: var(--sk-font-label); color: var(--sk-rust); font-size: 1.5em; margin: 0 0 .2em; }
@@ -205,14 +217,69 @@
     </div>
   </section>
 
+  <!-- Motion 1 · ink and words -->
+  <section>
+    <h2 class="sk-section">Motion: a teacher's pen</h2>
+    <p class="lede" style="max-width:none">A little movement, only when you advance, to point at <b>one idea at the moment you say it</b>. Press → to try it.</p>
+    <p class="say fragment custom" data-fragment-index="0" data-cue="say">Ask an agent to “make sign-up <b id="mo-vague">faster</b>” and it will try.</p>
+    <p class="say fragment custom" data-fragment-index="1" data-cue="say">But <b id="mo-know">how would anyone know</b> it worked?</p>
+    <i class="fragment custom" data-fragment-index="2" data-cue="mark" data-for="#mo-know" data-mark="circle" data-pen></i>
+    <i class="fragment custom" data-fragment-index="3" data-cue="correct" data-for="#mo-vague" data-text="load in under 2 seconds"></i>
+    <ul class="sk-list sk-coral" style="margin-top:1.2em">
+      <li class="fragment custom" data-fragment-index="4" data-cue="fade">One thing per advance. It plays once, and stops on a finished drawing.</li>
+      <li class="fragment custom" data-fragment-index="5" data-cue="fade">Mark the word you are saying, when you say it. One mark per phrase.</li>
+    </ul>
+  </section>
+
+  <!-- Motion 2 · boxes and arrows -->
+  <section>
+    <h2 class="sk-section">Motion: build the picture as you talk</h2>
+    <p class="lede" style="max-width:none">Box, arrow, box. Each one is drawn when you get to it, so the diagram and the explanation arrive together.</p>
+    <div class="chain">
+      <div class="sk-panel sk-mustard fragment custom" data-fragment-index="0" data-cue="sketch" id="mo-b1"><span class="sk-label">Work order</span><p>what done looks like</p></div>
+      <div class="sk-panel sk-teal fragment custom" data-fragment-index="2" data-cue="sketch" id="mo-b2"><span class="sk-label">Agent builds</span><p>and measures it</p></div>
+      <div class="sk-panel sk-forest fragment custom" data-fragment-index="4" data-cue="sketch" id="mo-b3"><span class="sk-label">Check</span><p>does it <span class="sk-em">do that?</span></p></div>
+    </div>
+    <i class="fragment custom" data-fragment-index="1" data-cue="connect" data-name="mo1" data-for="#mo-b1" data-to="#mo-b2" data-label="hand over" data-bend="-.16"></i>
+    <i class="fragment custom" data-fragment-index="3" data-cue="connect" data-name="mo2" data-for="#mo-b2" data-to="#mo-b3" data-label="report back" data-bend="-.16"></i>
+    <i class="fragment custom" data-fragment-index="5" data-cue="connect" data-for="#mo-b3" data-to="#mo-b2" data-from="bottom" data-side="bottom" data-bend="-.32" data-colour="blue" data-label="not yet? go again"></i>
+    <i class="fragment custom" data-fragment-index="6" data-cue="flow" data-for=".sk-c-mo1" data-kind="page"></i>
+    <p class="lede fragment custom" data-fragment-index="7" data-cue="fade" style="max-width:none;margin-top:3.2em">Reach for <b>ink and words first</b>, arrows and boxes next.</p>
+  </section>
+
+  <!-- Motion 3 · characters and icons -->
+  <section>
+    <h2 class="sk-section">Motion: characters act once, for a reason</h2>
+    <div class="split" style="grid-template-columns:1.1fr 1fr">
+      <div>
+        <ul class="sk-list sk-teal">
+          <li>A character <b>stands for someone</b>: the owner, the learner. If you can't say who, leave them off.</li>
+          <li>One acts per advance, and <b>never while there is something to read</b>.</li>
+          <li>An icon gets one small action that <b>shows what it means</b>.</li>
+          <li>At rest a person may blink. <b>Nothing else moves by itself.</b></li>
+          <li><b>Still mode</b> shows the same slide with no movement.</li>
+        </ul>
+      </div>
+      <div class="cast">
+        <figure><sk-person who="pointer" id="mo-owner" idle></sk-person><figcaption>Owner</figcaption></figure>
+        <figure><sk-icon name="robot-report" id="mo-robot"></sk-icon><figcaption>Agent</figcaption></figure>
+        <figure><sk-icon name="checklist" id="mo-list"></sk-icon><figcaption>Checks</figcaption></figure>
+      </div>
+    </div>
+    <i class="fragment custom" data-fragment-index="0" data-cue="act" data-for="#mo-owner" data-act="think"></i>
+    <i class="fragment custom" data-fragment-index="1" data-cue="icon" data-for="#mo-list" data-act="tick"></i>
+    <i class="fragment custom" data-fragment-index="2" data-cue="icon" data-for="#mo-robot" data-act="report"></i>
+    <i class="fragment custom" data-fragment-index="3" data-cue="act" data-for="#mo-owner" data-act="nod"></i>
+  </section>
+
   <!-- 11 · Do / don't -->
   <section class="mid">
     <h2 class="sk-section">Do &amp; don't</h2>
     <div class="dodont">
       <div class="sk-panel sk-forest"><div class="sk-step"><span class="sk-label">Do</span></div>
-        <ul><li>One idea at a time</li><li>Use the kit's pieces and colours</li><li>Explain with everyday objects</li><li>Leave space: paper is part of the look</li></ul></div>
+        <ul><li>One idea at a time</li><li>Use the kit's pieces and colours</li><li>Explain with everyday objects</li><li>Leave space: paper is part of the look</li><li>Move one thing, when you say it</li></ul></div>
       <div class="sk-panel sk-coral sk-dashed"><div class="sk-step"><span class="sk-label">Don't</span></div>
-        <ul><li>Stock photos or glossy gradients</li><li>New colours or fonts</li><li>Big cartoon mascots front and centre</li><li>Extra wobble for “more fun”</li></ul></div>
+        <ul><li>Stock photos or glossy gradients</li><li>New colours or fonts</li><li>Big cartoon mascots front and centre</li><li>Extra wobble for “more fun”</li><li>Movement beside text people must read</li></ul></div>
     </div>
   </section>
 
@@ -231,9 +298,17 @@
   </section>
 
 </div></div>
+<label class="stillbar"><input type="checkbox" id="still"> still mode</label>
 <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
 <script>
-  Reveal.initialize({ width: 1600, height: 900, margin: 0.04, hash: true, slideNumber: 'c/t', transition: 'fade', center: false });
+  // The kit's scripts are deferred, so start the deck once they have loaded. SK.reveal lets Reveal's fragments play the motion cues.
+  document.addEventListener('DOMContentLoaded', () => {
+    SK.reveal(Reveal);
+    Reveal.initialize({ width: 1600, height: 900, margin: 0.04, hash: true, slideNumber: 'c/t', transition: 'fade', center: false, pdfSeparateFragments: false });
+    const still = document.getElementById('still');
+    still.checked = SK.isStill();
+    still.addEventListener('change', () => { still.blur(); SK.setStill(still.checked); });
+  });
 </script>
 </body>
 </html>

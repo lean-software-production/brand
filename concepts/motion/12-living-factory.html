@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<title>Motion 12 · A living factory diagram</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../kit/sketchbook.css">
+<link rel="stylesheet" href="../../kit/sketchbook-motion.css">
+<link rel="stylesheet" href="demo.css">
+<script src="../../kit/sketchbook.js" defer></script>
+<script src="../../kit/sketchbook-motion.js" defer></script>
+<script src="bench.js" defer></script>
+<script src="factory.js" defer></script>
+<script src="demo.js" defer></script>
+<style>
+  sk-factory { display: block; margin: .2em .2em 0; }
+  sk-factory > svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .cap { text-align: center; font-size: 1.5em; color: var(--sk-text); margin: 0; min-height: 1.3em; }
+  table.t { border-collapse: collapse; width: 100%; }
+  table.t th, table.t td { text-align: left; vertical-align: top; padding: .3em .9em .3em 0; border-bottom: 1.5px solid color-mix(in oklab, var(--sk-ink) 22%, transparent); font-weight: 400; line-height: 1.3; }
+  table.t th { font-family: var(--sk-font-label); color: var(--sk-heading); }
+</style>
+</head>
+<body class="demo-page" data-sk="stage">
+<header class="demo-top"><a href="index.html">‹ All demos</a><h1>12 · A living factory diagram</h1>
+  <p>Press <kbd>→</kbd> to follow one work order through the factory, one leg at a time. The last step lets the line run by itself.</p></header>
+
+<div class="demo-frame"><div class="sk-slide sk-paper"><div class="sk-slide-body sk-layer">
+  <h2 class="sk-section" style="margin:0">One work order, all the way through</h2>
+  <sk-factory id="fac"></sk-factory>
+  <p class="cap" id="cap" aria-live="polite"></p>
+  <i data-step="1" data-cue="beat" data-for="#fac" data-beat="1"></i>
+  <i data-step="2" data-cue="beat" data-for="#fac" data-beat="2"></i>
+  <i data-step="3" data-cue="beat" data-for="#fac" data-beat="3"></i>
+  <i data-step="4" data-cue="beat" data-for="#fac" data-beat="4"></i>
+  <i data-step="5" data-cue="beat" data-for="#fac" data-beat="5"></i>
+  <i data-step="6" data-cue="beat" data-for="#fac" data-beat="6"></i>
+  <i data-step="7" data-cue="beat" data-for="#fac" data-beat="7"></i>
+</div></div></div>
+<div class="demo-hud"></div>
+<div class="demo-hud" style="padding-top:.2em"><label class="demo-switch"><input type="checkbox" id="hum"> Keep the factory running <small>(it loops until you switch it off)</small></label></div>
+
+<section class="demo-notes">
+  <h2>What this is</h2>
+  <p>A first try at what Matt and Aldric both asked for: a diagram of a factory where the factory itself moves. Gears turn, the belt carries the work from one station to the next, a failed check sends it back round, and the foreman says what happened. It is drawn with the kit's own look (paper, a wash, wobbly ink), and it uses the kit's robot and a kit person.</p>
+  <p>It is one custom element, <span class="demo-code">&lt;sk-factory&gt;</span>, that moves in <b style="font-weight:400">beats</b>. A beat is one leg of the journey and always ends on a finished drawing, so the diagram still follows the rules: it moves when you advance, it can be stepped back, and still mode and print show the same picture.</p>
+
+  <h2>The rule for looping</h2>
+  <p>The motion rules say <i>nothing loops</i>. A living diagram is the one exception, decided by David: <b style="font-weight:400">it may keep running when it is the only thing on the slide, and it stops when the presenter advances.</b> Next to anything people must read, it moves in beats only (Matt's own caution: movement pulls the eye).</p>
+  <p>Here, steps 1 to 7 are the beats, and the last one lets the line run for a few seconds and come to rest. The switch under the slide keeps it running; the next advance switches it off.</p>
+
+  <h2>What is in it, and what is not</h2>
+  <ul>
+    <li><b>Reused:</b> a kit person as the owner, the kit robot as the foreman, the palette, the wobble and the wash, twelve drawings a second.</li>
+    <li><b>New drawings:</b> the belt, the Build machine with two gears and a chimney, the Check gate with its lamp, the cart, a page and a parcel. These are the first scenery the brand has, so they would need a person's eye before joining the kit.</li>
+    <li><b>The lamp never relies on colour:</b> red comes with a cross and the foreman's words, green with a tick.</li>
+    <li><b>Lines shimmer only on parts that are moving</b> (the gears while they turn). At rest everything is still.</li>
+    <li><b>Not done yet:</b> the stations are fixed. To explain a different factory (two assembly lines, a human review step) the stations need to become parts you can arrange, the way people and icons already are. I have not watched the talk Matt pointed to, so this is built from his description, not from that reference.</li>
+  </ul>
+
+  <h2>How a slide asks for it</h2>
+  <p><span class="demo-code">&lt;sk-factory id="fac"&gt;&lt;/sk-factory&gt;</span> and one cue per beat: <span class="demo-code">&lt;i data-step="3" data-cue="beat" data-for="#fac" data-beat="3"&gt;</span>. From script: <span class="demo-code">fac.beatTo(3)</span>, <span class="demo-code">fac.hum(true)</span>, <span class="demo-code">fac.hum(false)</span>.</p>
+</section>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const fac = document.getElementById('fac'), cap = document.getElementById('cap'), hum = document.getElementById('hum');
+    const say = () => { cap.textContent = hum.checked ? 'The line keeps going by itself.' : fac.about(fac.beatNow); };
+    fac.addEventListener('sk-beat', () => { if (hum.checked) hum.checked = false; say(); });
+    hum.addEventListener('change', () => { fac.hum(hum.checked); say(); });
+    document.addEventListener('sk-still', e => { if (e.detail) { hum.checked = false; say(); } });
+    say();
+  });
+</script>
+</body>
+</html>

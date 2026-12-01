@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<title>Motion 2 · The teacher's pen</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../kit/sketchbook.css">
+<link rel="stylesheet" href="../../kit/sketchbook-motion.css">
+<link rel="stylesheet" href="demo.css">
+<script src="../../kit/sketchbook.js" defer></script>
+<script src="../../kit/sketchbook-motion.js" defer></script>
+<script src="bench.js" defer></script>
+<script src="demo.js" defer></script>
+<style>
+  .spec { font-size: 1.95em; line-height: 1.9; margin: 1.5em 0 0 1.2em; white-space: nowrap; }
+  .spec b { font-weight: 400; white-space: nowrap; position: relative; }
+  .note { font-family: var(--sk-font-label); color: var(--sk-coral-text); font-size: 1.5em; position: absolute; }
+  .fix { position: absolute; left: -.2em; top: -1.35em; font-size: .78em; color: var(--sk-forest-text); white-space: nowrap; line-height: 1; }
+  .examples { margin: 2.6em 0 0 4.5em; font-size: 1.55em; line-height: 1.5; display: inline-block; align-self: flex-start; }
+  .examples div { padding-left: .2em; }
+  /* Step 4: the answer lands, and the question that asked for it steps back. */
+  .answered #n1, .answered .sk-c-q, .answered #old > .sk-mark { opacity: 0; }
+  .answered #old { opacity: .38; }
+  #n1, #old, .sk-c-q, #old > .sk-mark { transition: opacity var(--sk-quick) ease; }
+  html.sk-still #n1, html.sk-still #old, html.sk-still .sk-c-q, html.sk-still #old > .sk-mark { transition: none; }
+  .gallery { display: flex; flex-wrap: wrap; gap: 2.6em 2.6em; margin: 2.2em 0 1.6em; font-size: 1.5em; }
+  .gallery button { all: unset; cursor: pointer; padding: .1em .2em; }
+  .gallery button:focus-visible { outline: 2.5px dashed var(--sk-heading); outline-offset: 6px; }
+</style>
+</head>
+<body class="demo-page" data-sk="stage">
+<header class="demo-top"><a href="index.html">‹ All demos</a><h1>2 · The teacher's pen</h1>
+  <p>Marks drawn over a slide as you talk. Press <kbd>→</kbd> to mark up the sentence. The person does one thing, at the very end.</p></header>
+
+<div class="demo-frame"><div class="sk-slide sk-paper"><div class="sk-slide-body sk-layer">
+  <h2 class="sk-section" style="margin:0 0 .2em">Mark up the spec</h2>
+  <p class="spec">The next lesson should unlock <b id="vague"><span id="old">quickly</span><span class="fix" id="fix" data-step="4" data-cue="write"><span class="sk-hl" id="fixhl">within one minute</span></span></b> after the learner <b id="when">finishes Lesson 3<span class="note" id="n0" style="left:1.2em;top:1.8em;font-size:.62em;color:var(--sk-blue-text)" data-step="1" data-cue="fade">when it happens</span></b>.</p>
+  <span class="note" id="n1" style="left:9.5em;top:8.9em" data-step="3" data-cue="fade">how quick?</span>
+  <div class="examples" id="ex">
+    <div id="e1" data-step="5" data-cue="fade">Finishes at 10:00, unlocked at 10:00:20</div>
+    <div id="e2" data-step="6" data-cue="fade">Finishes at 10:00, unlocked at 10:01:00</div>
+    <div id="e3" data-step="7" data-cue="fade">Still on Lesson 3 at 10:00, stays locked</div>
+  </div>
+  <span class="note" id="n2" style="left:20.4em;top:9.75em;color:var(--sk-forest-text);font-size:1.7em" data-step="8" data-cue="fade">Three Examples hold</span>
+  <sk-person who="explainer" id="tess" style="position:absolute;right:2.2em;bottom:1.6em;height:11em"></sk-person>
+
+  <i data-step="1" data-cue="mark" data-for="#when" data-mark="underline" data-colour="blue"></i>
+  <i data-step="2" data-cue="mark" data-for="#old" data-mark="circle" data-pen></i>
+  <i data-step="3" data-cue="connect" data-name="q" data-for="#n1" data-to="#old" data-from="right" data-side="bottom" data-colour="coral" data-bend=".3" data-gap=".8"></i>
+  <i data-step="4" data-cue="class" data-for=".sk-layer" data-class="answered"></i>
+  <i data-step="5" data-cue="mark" data-for="#e1" data-mark="tick"></i>
+  <i data-step="6" data-cue="mark" data-for="#e2" data-mark="tick"></i>
+  <i data-step="7" data-cue="mark" data-for="#e3" data-mark="tick"></i>
+  <i data-step="8" data-cue="mark" data-for="#ex" data-mark="bracketR" data-colour="forest"></i>
+  <i data-step="9" data-cue="sweep" data-for="#fixhl"></i>
+  <i data-step="10" data-cue="act" data-for="#tess" data-act="nod"></i>
+</div></div></div>
+<div class="demo-hud"></div>
+
+<section class="demo-notes">
+  <h2>What this shows</h2>
+  <p>Ink marks that work on any words on any slide, with no drawing needed: the mark measures the words and draws itself around them. They are the cheapest way to point at one idea at a time, and each is a single stroke, so drawing it on looks right.</p>
+  <h2>Every mark (click one to draw it)</h2>
+  <label class="demo-switch"><input type="checkbox" id="pen"> Show the pen while it draws</label>
+  <div class="gallery" data-noadvance>
+    <button data-m="underline">underline</button><button data-m="double">double underline</button><button data-m="circle">circle it</button>
+    <button data-m="box">box it</button><button data-m="strike">strike it out</button><button data-m="cross">cross it</button>
+    <button data-m="tick" style="margin-left:1em">tick it</button><button data-m="burst">burst</button><button data-m="bracket" style="margin-left:.6em">bracket</button><button data-m="bracketR">bracket right</button>
+    <button data-m="scribble">highlighter scribble</button>
+  </div>
+  <h2>Options to decide</h2>
+  <ul>
+    <li><b>The pen.</b> Step 2 shows a marker following the line. It is charming once; on every mark it would be a mascot. Suggested rule: at most one pen per slide.</li>
+    <li><b>Corrections.</b> On step 4 the answer is the only thing that moves: the old word fades back and the question, its circle and its arrow step away. A struck word under a circle under an arrow is three marks fighting, so this slide lets the question step away. <b>Decided since:</b> all three instructors preferred striking the word and writing the better one above it. That is now its own cue, <span class="demo-code">data-cue="correct"</span>, shown in <a href="11-ink-arrows-words.html">demo 11</a>.</li>
+    <li><b>Colours.</b> Coral for "look here", blue for labels, forest for done, ink for striking out. All are palette colours, and none carries meaning alone: each mark sits with words.</li>
+    <li><b>Written words.</b> "within one minute" arrives left to right in drawn steps, like handwriting. It is a reveal, not real stroke-by-stroke writing. Labels that come with a mark fade in with it, so each advance still has one thing moving.</li>
+  </ul>
+  <h2>How a slide asks for it</h2>
+  <p><span class="demo-code">&lt;i data-step="2" data-cue="mark" data-for="#old" data-mark="circle" data-pen&gt;</span> and <span class="demo-code">&lt;i data-step="3" data-cue="connect" data-for="#n1" data-to="#old"&gt;</span>. From script: <span class="demo-code">SK.mark(el, "circle")</span>.</p>
+</section>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.gallery button').forEach(b => b.addEventListener('click', () => SK.mark(b, b.dataset.m, { pen: document.getElementById('pen').checked })));
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<title>Motion 13 · The shrug, redrawn, and rules for characters</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../kit/sketchbook.css">
+<link rel="stylesheet" href="../../kit/sketchbook-motion.css">
+<link rel="stylesheet" href="demo.css">
+<script src="../../kit/sketchbook.js" defer></script>
+<script src="../../kit/sketchbook-motion.js" defer></script>
+<script src="bench.js" defer></script>
+<script src="demo.js" defer></script>
+<style>
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 1.4em 3em; }
+  .pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2em; }
+  .card { border-radius: 8px; padding: 1em 1.4em 1.2em; box-shadow: 0 2px 0 color-mix(in oklab, var(--sk-ink) 16%, transparent); text-align: center; }
+  .card h3 { font-family: var(--sk-font-label); font-weight: 400; color: var(--sk-heading); font-size: 1.4em; margin: 0 0 .1em; }
+  .card p { margin: .1em 0 .5em; }
+  .card sk-person { height: 15em; }
+  .row { display: flex; justify-content: center; align-items: flex-end; gap: 1.2em; flex-wrap: wrap; }
+  .small sk-person { height: 8.5em; }
+  h2.lab { font-family: var(--sk-font-label); font-weight: 400; color: var(--sk-heading); font-size: 1.5em; margin: 1.4em 0 .3em; }
+  .rules { border-radius: 8px; padding: .6em 1.6em 1em; box-shadow: 0 2px 0 color-mix(in oklab, var(--sk-ink) 16%, transparent); line-height: 1.35; }
+  .rules li { margin: .45em 0; } .rules b { font-weight: 400; color: var(--sk-heading); font-family: var(--sk-font-label); font-size: 1.1em; }
+  .who { color: var(--sk-rust-text); font-family: var(--sk-font-label); }
+  table.t { border-collapse: collapse; width: 100%; }
+  table.t th, table.t td { text-align: left; vertical-align: top; padding: .3em .9em .3em 0; border-bottom: 1.5px solid color-mix(in oklab, var(--sk-ink) 22%, transparent); font-weight: 400; line-height: 1.3; }
+  table.t th { font-family: var(--sk-font-label); color: var(--sk-heading); }
+  .eg { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2em; margin-top: .6em; }
+  .eg .card { text-align: left; position: relative; min-height: 13em; }
+  .eg .tag { font-family: var(--sk-font-label); font-size: 1.15em; }
+  .eg .yes { color: var(--sk-forest-text); } .eg .no { color: var(--sk-coral-text); }
+  .role { display: flex; align-items: flex-end; gap: 1em; justify-content: center; margin-top: .6em; }
+  .role sk-person { height: 9em; } .role sk-icon { height: 6em; }
+  .role .sk-label { font-size: 1.2em; display: block; text-align: center; }
+  .wall { font-size: .95em; line-height: 1.3; margin: .4em 9em 0 0; }
+  @media (max-width: 800px) { .pairs, .eg { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="demo-page" data-sk="lab">
+<header class="demo-top"><a href="index.html">‹ All demos</a><h1>13 · The shrug, redrawn, and rules for characters</h1><p>What changed after the three instructors' feedback.</p></header>
+<div class="wrap">
+  <div class="demo-hud" style="justify-content:flex-start;padding-left:0"></div>
+
+  <h2 class="lab">The shrug</h2>
+  <p>David and Aldric both read the first shrug as "whoa, stop". They were right: the hands were up at shoulder height with the fingers spread, which is how you stop someone. A shrug is lower and softer: shoulders up towards the ears, elbows in, palms turned up, head to one side, and a mouth that is not sure.</p>
+  <div class="pairs">
+    <div class="card sk-paper"><h3>Before: now called "whoa"</h3><p>Stop. Wait a moment.</p>
+      <sk-person who="pointer" id="old"></sk-person><br><button class="sk-btn sk-secondary" data-play="old:whoa" type="button">Play "whoa"</button></div>
+    <div class="card sk-paper"><h3>After: the shrug</h3><p>Not sure yet. Who knows?</p>
+      <sk-person who="pointer" id="new"></sk-person><br><button class="sk-btn" data-play="new:shrug" type="button">Play the shrug</button></div>
+  </div>
+  <div class="card sk-paper small" style="margin-top:1.2em"><h3>On other people, flipped, and small</h3>
+    <div class="row"><sk-person who="explainer"></sk-person><sk-person who="waver"></sk-person><sk-person who="waver" flip></sk-person><sk-person who="coffee" prop="none"></sk-person><sk-person who="learner" prop="none" headphones="no"></sk-person><sk-person who="pointer" style="height:5.5em"></sk-person></div>
+    <button class="sk-btn sk-secondary" id="all" type="button">All shrug</button> <button class="sk-btn sk-secondary" id="hold" type="button">Hold the pose</button> <button class="sk-btn sk-secondary" id="rest" type="button">Rest</button>
+    <p style="margin-top:.6em">It needs both hands free, so a person holding a mug or a book cannot shrug. The old pose is kept as its own action, "whoa", for when you do mean stop.</p></div>
+
+  <h2 class="lab">Rules for characters (confirmed by David)</h2>
+  <div class="rules sk-paper"><ol>
+    <li><b>A character stands for someone.</b> Put a person on a slide when they are the owner, the learner, the reviewer: someone with a place in what you are explaining. If you cannot say who they are, leave them off. <span class="who">(Aldric)</span></li>
+    <li><b>The robot is the agent, a person is a person.</b> Keep that the same from slide to slide, and keep one person as the same role for a whole lesson.</li>
+    <li><b>One character acts per advance, once.</b> Then they rest. No acting while there is something to read. <span class="who">(Matt: movement next to a block of text pulls the eye)</span></li>
+    <li><b>At rest a person may blink, and nothing else.</b> All three instructors preferred a resting person who blinks now and then. Add <span class="demo-code">idle</span> to the figure. Still mode turns it off.</li>
+    <li><b>A character may arrive with a small action</b> (a wave, a nod). It is the one time decoration is fine. <span class="who">(David)</span></li>
+    <li><b>Characters are easy to overuse.</b> At most two on a slide, and not on every slide. In a video, at most one acting at a time. <span class="who">(Aldric)</span></li>
+    <li><b>An action has to read at the size it is shown.</b> If you need a label to say what the gesture is, use a different gesture or a speech bubble.</li>
+    <li><b>The animals are extras.</b> One animal moment in a deck at most, never carrying meaning. <span class="who">(Aldric did not see why we have them; David rated them highly)</span></li>
+  </ol></div>
+
+  <h2 class="lab">Which actions are in the kit</h2>
+  <table class="t">
+    <tr><th>Action</th><th>Says</th><th>Where it is</th><th>Why</th></tr>
+    <tr><td>think</td><td>Working it out</td><td>In the kit</td><td>David's pick: use it when a question is put to the learners.</td></tr>
+    <tr><td>point, point low</td><td>Look here</td><td>In the kit</td><td>The character is doing a job on the slide.</td></tr>
+    <tr><td>nod</td><td>Yes, that holds</td><td>In the kit</td><td>Small, clear, and works beside words.</td></tr>
+    <tr><td>wave</td><td>Hello, goodbye</td><td>In the kit</td><td>For arrivals.</td></tr>
+    <tr><td>sip</td><td>A pause</td><td>In the kit</td><td>Two of the three instructors preferred the video with the person sipping.</td></tr>
+    <tr><td>idea, cheer</td><td>An insight, a win</td><td>In the kit</td><td>Rated well by all three. Big, so use rarely. David added them.</td></tr>
+    <tr><td>shrug (redrawn)</td><td>Not sure yet</td><td>In the kit</td><td>David approved the redrawn one. Matt and Aldric have not seen it yet.</td></tr>
+    <tr><td>whoa</td><td>Stop, wait</td><td>Demos only</td><td>Reads clearly, as two instructors showed by accident.</td></tr>
+    <tr><td>talk, glance, turn page, a lone blink</td><td></td><td>Drop</td><td>Too small to see, or a speech bubble does it better.</td></tr>
+  </table>
+
+  <h2 class="lab">Rule 1 and rule 3, shown</h2>
+  <div class="eg">
+    <div class="card sk-paper"><span class="tag yes">Yes: each one has a role</span>
+      <div class="role"><div><sk-person who="explainer" idle></sk-person><span class="sk-label">Owner</span></div><div><sk-icon name="robot"></sk-icon><span class="sk-label">Foreman</span></div><div><sk-icon name="gear"></sk-icon><span class="sk-label">Factory</span></div></div></div>
+    <div class="card sk-paper"><span class="tag no">No: nobody in particular, moving beside a lot to read</span>
+      <p class="wall">A work order says what done looks like, in words someone could check by hand. It names one behaviour, gives an example, and says how the result will be measured. Without that, an agent will do something, and nobody can say whether it was the right thing.</p>
+      <sk-person who="waver" id="fidget" style="position:absolute;right:1em;bottom:.8em;height:9em"></sk-person>
+      <button class="sk-btn sk-secondary" id="fid" type="button" style="font-size:.9em;margin-top:.6em">See why</button></div>
+  </div>
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const $ = s => document.querySelector(s), small = () => document.querySelectorAll('.small sk-person');
+    document.querySelectorAll('[data-play]').forEach(b => b.addEventListener('click', () => { const [id, act] = b.dataset.play.split(':'); $('#' + id).play(act); }));
+    $('#all').addEventListener('click', () => small().forEach((p, i) => setTimeout(() => p.play('shrug'), i * 140)));
+    $('#hold').addEventListener('click', () => { small().forEach(p => p.set('shrug')); $('#new').set('shrug'); $('#old').set('whoa'); });
+    $('#rest').addEventListener('click', () => { small().forEach(p => p.reset()); $('#new').reset(); $('#old').reset(); });
+    $('#fid').addEventListener('click', async () => { const p = $('#fidget'); await p.play('wave'); await p.play('cheer'); });
+  });
+</script>
+</body>
+</html>

@@ -199,3 +199,26 @@ def render(parts, colours, ink, wobble="url(#w)", wash="url(#sk-wash)"):
     return (f'<g stroke="none" opacity=".6" filter="{wash}" transform="translate(4 4)">{"".join(washes)}</g>'
             f'<g fill="none" stroke="{ink}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="{wobble}">{"".join(p for p in inks if "fill=" not in p)}</g>'
             f'<g filter="{wobble}">{"".join(p for p in inks if "fill=" in p)}</g>')
+
+# ------------------------------------------------ one small action per icon, for kit/sketchbook-motion.js
+# icon: (action name, what it shows and when to use it). Published in kit/index.json. The movement is in
+# src/motion/figures.js (ICON_ACTS) and addresses parts by their place in the icon's list above, so
+# reordering an icon's parts means updating its action. Every icon can also "draw": it sketches itself on.
+ACTS = {
+    "lightbulb": ("on", "The bulb comes on: an idea lands."),
+    "gear": ("turn", "One click round: the system moves a step."),
+    "sprout": ("grow", "Grows out of the pot: progress, starting small."),
+    "checklist": ("tick", "The ticks go on one at a time: steps done."),
+    "robot-scan": ("scan", "Looks at the page and marks the line it has read."),
+    "robot-report": ("report", "The speech bubble pops up with its tick: the result is in."),
+    "mug": ("steam", "Steam curls up: a warm welcome, a break."),
+    "magnifier": ("search", "The lens slides down the lines and stops on the one that matters."),
+    "puzzle": ("fit", "The second piece slides in and clicks."),
+    "compass": ("settle", "The needle swings a little and settles: finding the way."),
+    "headphones": ("play", "The sound bars bounce, then rest."),
+    "chat": ("reply", "A beat of typing, then the reply pops in."),
+    "laptop": ("type", "Lines of code appear on the screen."),
+    "page-pencil": ("write", "The pencil writes one more line."),
+    "books": ("stack", "One more book lands on the stack: sources adding up."),
+    "sticky-note": ("stick", "One more line goes on the note: a thought captured."),
+}

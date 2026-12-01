@@ -2,7 +2,9 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sketchbook Kit</title>
 <link rel="stylesheet" href="sketchbook.css">
+<link rel="stylesheet" href="sketchbook-motion.css">
 <script src="sketchbook.js" defer></script>
+<script src="sketchbook-motion.js" defer></script>
 <style>
   :root { --g-bg:#efeae0; --g-fg:#2a2a2a; --g-muted:#6b665c; --g-card:#fff; --g-line:#d9d2c3; }
   * { box-sizing: border-box; }
@@ -31,6 +33,11 @@
   .sw b { display:block; font-weight:600; } .sw span { color:var(--g-muted); overflow-wrap:anywhere; }
   .roles .sw span { font-size:10.5px; display:block; }
   h3.grp { font:600 13px/1 system-ui; margin:18px 0 8px; color:var(--g-muted); }
+  .demo.motion { position:relative; overflow:visible; min-height:6em; }
+  button.play { margin-top:10px; font:600 13px system-ui; padding:5px 12px; border-radius:6px; border:1px solid var(--g-line); background:#fff; cursor:pointer; }
+  .still { font-size:13.5px; color:var(--g-fg); display:inline-flex; gap:6px; align-items:center; margin:0 0 12px; }
+  table.acts { border-collapse:collapse; width:100%; background:var(--g-card); border:1px solid var(--g-line); border-radius:10px; font-size:13.5px; }
+  table.acts td, table.acts th { text-align:left; padding:6px 12px; border-bottom:1px solid var(--g-line); vertical-align:top; }
   .fonts { display:grid; gap:10px; background:var(--sk-page); color:var(--sk-text); padding:16px; border-radius:8px; }
 </style></head>
 <body><div class="wrap">
@@ -201,6 +208,87 @@ Add <code>sketchbook.css</code> and <code>sketchbook.js</code> to a page, then p
 &lt;/div&gt;
 &lt;div class=&quot;sk-meter sk-mustard&quot; role=&quot;progressbar&quot; aria-label=&quot;Lessons done&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;9&quot; aria-valuenow=&quot;6&quot; style=&quot;--sk-value:66%;width:10em;margin-top:1em&quot;&gt;&lt;/div&gt;</code></pre></details></section></div>
 
+<h2 class="g">Motion: pieces that move when you advance</h2>
+<p class="desc">Add <code>sketchbook-motion.css</code> and <code>sketchbook-motion.js</code> (after <code>sketchbook.js</code>). Motion happens only when the presenter advances, one thing per advance; it plays once and stops on a finished drawing.
+The rules, and what to reach for, are in <a href="README.md">README.md</a>. Reach for ink and words first, arrows and boxes next, and a character only when it stands for someone.</p>
+<label class="still"><input type="checkbox" id="still"> Still mode: no movement, same content (also follows the “reduce motion” setting)</label>
+<div class="chunks"><section class="chunk"><h3>Words that arrive as you say them</h3><p class="desc">The words of a line appear one after another, each in its own place, a little ahead of your voice. Use it for the sentence you are saying now. <code>data-pace</code> sets the speed in milliseconds a word; <code>data-times</code> takes each word's time in seconds from a transcript.</p><div class="demo sk-paper sk-layer motion"><p style="font-size:1.6em;margin:0" data-step="1" data-cue="say">A foreman reads the plan and hands out the work.</p></div><button class="play" type="button">Play it</button><details><summary>Copy the code</summary><pre><code>&lt;p style=&quot;font-size:1.6em;margin:0&quot; data-step=&quot;1&quot; data-cue=&quot;say&quot;&gt;A foreman reads the plan and hands out the work.&lt;/p&gt;</code></pre></details></section>
+<section class="chunk"><h3>Ink mark</h3><p class="desc">A pen mark drawn over any words: <code>underline</code>, <code>double</code>, <code>circle</code>, <code>box</code>, <code>strike</code>, <code>cross</code>, <code>tick</code>, <code>burst</code>, <code>bracket</code>, <code>bracketR</code> or <code>scribble</code> (the highlighter). Mark the word you are saying, when you say it, and use one mark per phrase. Coral means look here, blue is a label, forest means done: set <code>data-colour</code>. Add <code>data-pen</code> to show the pen, at most once per slide.</p><div class="demo sk-paper sk-layer motion"><p style="font-size:1.6em;margin:0;line-height:1.9">Does the page <b id="ex-load" style="font-weight:400">load in two seconds</b>?</p>
+<p style="font-size:1.6em;margin:0 0 0 1.4em;line-height:1.9"><b id="ex-yes" style="font-weight:400">Measured: 1.4 seconds</b></p>
+<i data-step="1" data-cue="mark" data-for="#ex-load" data-mark="circle"></i>
+<i data-step="2" data-cue="mark" data-for="#ex-yes" data-mark="tick"></i></div><button class="play" type="button">Play it</button><details><summary>Copy the code</summary><pre><code>&lt;p style=&quot;font-size:1.6em;margin:0;line-height:1.9&quot;&gt;Does the page &lt;b id=&quot;ex-load&quot; style=&quot;font-weight:400&quot;&gt;load in two seconds&lt;/b&gt;?&lt;/p&gt;
+&lt;p style=&quot;font-size:1.6em;margin:0 0 0 1.4em;line-height:1.9&quot;&gt;&lt;b id=&quot;ex-yes&quot; style=&quot;font-weight:400&quot;&gt;Measured: 1.4 seconds&lt;/b&gt;&lt;/p&gt;
+&lt;i data-step=&quot;1&quot; data-cue=&quot;mark&quot; data-for=&quot;#ex-load&quot; data-mark=&quot;circle&quot;&gt;&lt;/i&gt;
+&lt;i data-step=&quot;2&quot; data-cue=&quot;mark&quot; data-for=&quot;#ex-yes&quot; data-mark=&quot;tick&quot;&gt;&lt;/i&gt;</code></pre></details></section>
+<section class="chunk"><h3>Correction</h3><p class="desc">Strikes a word and writes the better words above it. Use it to turn a vague word into one that can be checked. Give the line a line-height of about 1.9 so the new words have room.</p><div class="demo sk-paper sk-layer motion"><p style="font-size:1.6em;margin:.9em 0 0;line-height:1.9">The tests should run <b id="ex-often" style="font-weight:400">often</b>.</p>
+<i data-step="1" data-cue="correct" data-for="#ex-often" data-text="after every change"></i></div><button class="play" type="button">Play it</button><details><summary>Copy the code</summary><pre><code>&lt;p style=&quot;font-size:1.6em;margin:.9em 0 0;line-height:1.9&quot;&gt;The tests should run &lt;b id=&quot;ex-often&quot; style=&quot;font-weight:400&quot;&gt;often&lt;/b&gt;.&lt;/p&gt;
+&lt;i data-step=&quot;1&quot; data-cue=&quot;correct&quot; data-for=&quot;#ex-often&quot; data-text=&quot;after every change&quot;&gt;&lt;/i&gt;</code></pre></details></section>
+<section class="chunk"><h3>Box that draws itself</h3><p class="desc">The outline of a panel or bubble is drawn in one pen stroke, then what is inside appears. Use it to build a diagram as you explain it: box, arrow, box.</p><div class="demo sk-paper sk-layer motion"><div class="sk-panel sk-mustard" data-step="1" data-cue="sketch" style="width:11em"><span class="sk-label">Work order</span><p>what done looks like</p></div></div><button class="play" type="button">Play it</button><details><summary>Copy the code</summary><pre><code>&lt;div class=&quot;sk-panel sk-mustard&quot; data-step=&quot;1&quot; data-cue=&quot;sketch&quot; style=&quot;width:11em&quot;&gt;&lt;span class=&quot;sk-label&quot;&gt;Work order&lt;/span&gt;&lt;p&gt;what done looks like&lt;/p&gt;&lt;/div&gt;</code></pre></details></section>
+<section class="chunk"><h3>Arrow between two things</h3><p class="desc">A hand-drawn arrow from one element to another, with an optional label. <code>data-head="both"</code> points both ways, <code>data-bend</code> curves it, <code>data-from</code> and <code>data-side</code> choose the edges (left, right, top, bottom). A second cue, <code>flow</code>, sends a <code>page</code>, a <code>parcel</code> or a <code>dot</code> along it once, to show which way things go.</p><div class="demo sk-paper sk-layer motion"><div style="display:flex;justify-content:space-between;align-items:center;margin:1.6em .5em .6em">
+  <div class="sk-panel sk-mustard" id="ex-spec" style="width:6.5em;padding:.5em 1em"><span class="sk-label">Spec</span></div>
+  <div class="sk-panel sk-teal" id="ex-build" style="width:6.5em;padding:.5em 1em"><span class="sk-label">Build</span></div>
+</div>
+<i data-step="1" data-cue="connect" data-name="ex" data-for="#ex-spec" data-to="#ex-build" data-label="hand over" data-bend="-.16"></i>
+<i data-step="2" data-cue="flow" data-for=".sk-c-ex" data-kind="page"></i></div><button class="play" type="button">Play it</button><details><summary>Copy the code</summary><pre><code>&lt;div style=&quot;display:flex;justify-content:space-between;align-items:center;margin:1.6em .5em .6em&quot;&gt;
+  &lt;div class=&quot;sk-panel sk-mustard&quot; id=&quot;ex-spec&quot; style=&quot;width:6.5em;padding:.5em 1em&quot;&gt;&lt;span class=&quot;sk-label&quot;&gt;Spec&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;sk-panel sk-teal&quot; id=&quot;ex-build&quot; style=&quot;width:6.5em;padding:.5em 1em&quot;&gt;&lt;span class=&quot;sk-label&quot;&gt;Build&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;i data-step=&quot;1&quot; data-cue=&quot;connect&quot; data-name=&quot;ex&quot; data-for=&quot;#ex-spec&quot; data-to=&quot;#ex-build&quot; data-label=&quot;hand over&quot; data-bend=&quot;-.16&quot;&gt;&lt;/i&gt;
+&lt;i data-step=&quot;2&quot; data-cue=&quot;flow&quot; data-for=&quot;.sk-c-ex&quot; data-kind=&quot;page&quot;&gt;&lt;/i&gt;</code></pre></details></section>
+<section class="chunk"><h3>Arriving on an advance</h3><p class="desc">Any element with <code>data-step</code> stays off the slide until that advance, then rises in. <code>data-cue="fade"</code> fades it in instead, and <code>data-cue="grow"</code> grows a chart bar to its height with no overshoot, so it never overstates the number. One thing per advance.</p><div class="demo sk-paper sk-layer motion"><div class="sk-ribbon" data-step="1" data-cue="fade" style="font-size:1.1em"><span class="sk-kicker">Then:</span> the next Rule.</div></div><button class="play" type="button">Play it</button><details><summary>Copy the code</summary><pre><code>&lt;div class=&quot;sk-ribbon&quot; data-step=&quot;1&quot; data-cue=&quot;fade&quot; style=&quot;font-size:1.1em&quot;&gt;&lt;span class=&quot;sk-kicker&quot;&gt;Then:&lt;/span&gt; the next Rule.&lt;/div&gt;</code></pre></details></section>
+<section class="chunk"><h3>Highlighter and meter on cue</h3><p class="desc"><code>sweep</code> draws the highlighter across a <code>.sk-hl</code> when you advance. <code>fill</code> moves a <code>.sk-meter</code> to a new value. Keep the count in words beside the meter.</p><div class="demo sk-paper sk-layer motion"><p style="font-size:1.5em;margin:0 0 .6em">Small steps keep you <span class="sk-hl" id="ex-hl">sure-footed</span>.</p>
+<div style="display:flex;align-items:center;gap:.8em;font-size:1.2em"><div class="sk-meter" id="ex-meter" role="progressbar" aria-label="Examples that hold" aria-valuemin="0" aria-valuemax="10" aria-valuenow="3" style="--sk-value:30%;width:9em"></div><span>Examples that hold</span></div>
+<i data-step="1" data-cue="sweep" data-for="#ex-hl"></i>
+<i data-step="2" data-cue="fill" data-for="#ex-meter" data-value="70%" data-now="7"></i></div><button class="play" type="button">Play it</button><details><summary>Copy the code</summary><pre><code>&lt;p style=&quot;font-size:1.5em;margin:0 0 .6em&quot;&gt;Small steps keep you &lt;span class=&quot;sk-hl&quot; id=&quot;ex-hl&quot;&gt;sure-footed&lt;/span&gt;.&lt;/p&gt;
+&lt;div style=&quot;display:flex;align-items:center;gap:.8em;font-size:1.2em&quot;&gt;&lt;div class=&quot;sk-meter&quot; id=&quot;ex-meter&quot; role=&quot;progressbar&quot; aria-label=&quot;Examples that hold&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;10&quot; aria-valuenow=&quot;3&quot; style=&quot;--sk-value:30%;width:9em&quot;&gt;&lt;/div&gt;&lt;span&gt;Examples that hold&lt;/span&gt;&lt;/div&gt;
+&lt;i data-step=&quot;1&quot; data-cue=&quot;sweep&quot; data-for=&quot;#ex-hl&quot;&gt;&lt;/i&gt;
+&lt;i data-step=&quot;2&quot; data-cue=&quot;fill&quot; data-for=&quot;#ex-meter&quot; data-value=&quot;70%&quot; data-now=&quot;7&quot;&gt;&lt;/i&gt;</code></pre></details></section>
+<section class="chunk"><h3>Person who acts</h3><p class="desc"><code>&lt;sk-person who="…"&gt;</code> is a kit person who can move: learner, explainer, waver, coffee or pointer. Actions: <code>think</code>, <code>point</code>, <code>pointLow</code>, <code>nod</code>, <code>wave</code>, <code>sip</code>, <code>idea</code>, <code>cheer</code>, <code>shrug</code>. A character stands for someone (the owner, the learner), acts once per advance, and never while there is something to read. Add <code>idle</code> for a blink now and then at rest; add <code>flip</code> to face the other way. Holding a mug or a book limits which actions fit.</p><div class="demo sk-paper sk-layer motion"><sk-person who="waver" id="ex-anna" idle style="height:11em"></sk-person>
+<sk-person who="pointer" id="ex-bo" prop="none" style="height:11em"></sk-person>
+<i data-step="1" data-cue="act" data-for="#ex-anna" data-act="wave"></i>
+<i data-step="2" data-cue="act" data-for="#ex-bo" data-act="think"></i></div><button class="play" type="button">Play it</button><details><summary>Copy the code</summary><pre><code>&lt;sk-person who=&quot;waver&quot; id=&quot;ex-anna&quot; idle style=&quot;height:11em&quot;&gt;&lt;/sk-person&gt;
+&lt;sk-person who=&quot;pointer&quot; id=&quot;ex-bo&quot; prop=&quot;none&quot; style=&quot;height:11em&quot;&gt;&lt;/sk-person&gt;
+&lt;i data-step=&quot;1&quot; data-cue=&quot;act&quot; data-for=&quot;#ex-anna&quot; data-act=&quot;wave&quot;&gt;&lt;/i&gt;
+&lt;i data-step=&quot;2&quot; data-cue=&quot;act&quot; data-for=&quot;#ex-bo&quot; data-act=&quot;think&quot;&gt;&lt;/i&gt;</code></pre></details></section>
+<section class="chunk"><h3>Icon that does one small thing</h3><p class="desc"><code>&lt;sk-icon name="…"&gt;</code> is a kit icon with its parts kept apart. Sixteen icons have one action each that says what the icon means (see the actions listed in index.json), and every icon can <code>draw</code>: it sketches itself on, ink first, then the wash. Icons explain a step better than people do.</p><div class="demo sk-paper sk-layer motion"><sk-icon name="lightbulb" id="ex-bulb" style="height:7em"></sk-icon>
+<sk-icon name="checklist" id="ex-list" style="height:7em"></sk-icon>
+<sk-icon name="books" id="ex-books" style="height:7em"></sk-icon>
+<i data-step="1" data-cue="icon" data-for="#ex-bulb" data-act="on"></i>
+<i data-step="2" data-cue="icon" data-for="#ex-list" data-act="tick"></i>
+<i data-step="3" data-cue="icon" data-for="#ex-books" data-act="draw"></i></div><button class="play" type="button">Play it</button><details><summary>Copy the code</summary><pre><code>&lt;sk-icon name=&quot;lightbulb&quot; id=&quot;ex-bulb&quot; style=&quot;height:7em&quot;&gt;&lt;/sk-icon&gt;
+&lt;sk-icon name=&quot;checklist&quot; id=&quot;ex-list&quot; style=&quot;height:7em&quot;&gt;&lt;/sk-icon&gt;
+&lt;sk-icon name=&quot;books&quot; id=&quot;ex-books&quot; style=&quot;height:7em&quot;&gt;&lt;/sk-icon&gt;
+&lt;i data-step=&quot;1&quot; data-cue=&quot;icon&quot; data-for=&quot;#ex-bulb&quot; data-act=&quot;on&quot;&gt;&lt;/i&gt;
+&lt;i data-step=&quot;2&quot; data-cue=&quot;icon&quot; data-for=&quot;#ex-list&quot; data-act=&quot;tick&quot;&gt;&lt;/i&gt;
+&lt;i data-step=&quot;3&quot; data-cue=&quot;icon&quot; data-for=&quot;#ex-books&quot; data-act=&quot;draw&quot;&gt;&lt;/i&gt;</code></pre></details></section>
+<section class="chunk"><h3>Cat and dog</h3><p class="desc"><code>&lt;sk-cat&gt;</code> and <code>&lt;sk-dog&gt;</code> are extras: one animal moment in a deck at most, never carrying meaning. Cat: <code>swish</code>, <code>blink</code>, <code>ear</code>, <code>look</code>, <code>wake</code>. Dog: <code>wag</code>, <code>tilt</code>, <code>blink</code>, <code>pant</code>.</p><div class="demo sk-paper sk-layer motion"><sk-dog id="ex-dog" style="height:7em"></sk-dog>
+<sk-cat id="ex-cat" pose="asleep" style="height:7em"></sk-cat>
+<i data-step="1" data-cue="act" data-for="#ex-dog" data-act="wag"></i>
+<i data-step="2" data-cue="act" data-for="#ex-cat" data-act="wake"></i></div><button class="play" type="button">Play it</button><details><summary>Copy the code</summary><pre><code>&lt;sk-dog id=&quot;ex-dog&quot; style=&quot;height:7em&quot;&gt;&lt;/sk-dog&gt;
+&lt;sk-cat id=&quot;ex-cat&quot; pose=&quot;asleep&quot; style=&quot;height:7em&quot;&gt;&lt;/sk-cat&gt;
+&lt;i data-step=&quot;1&quot; data-cue=&quot;act&quot; data-for=&quot;#ex-dog&quot; data-act=&quot;wag&quot;&gt;&lt;/i&gt;
+&lt;i data-step=&quot;2&quot; data-cue=&quot;act&quot; data-for=&quot;#ex-cat&quot; data-act=&quot;wake&quot;&gt;&lt;/i&gt;</code></pre></details></section>
+<section class="chunk"><h3>A page that steps</h3><p class="desc">The smallest whole page. <code>data-sk="stage"</code> on the body starts the stepper: → and ← step, r replays a step, m turns still mode on (no movement, same content), and <code>#step=3</code> opens at a step. Give cues <code>data-at="8.8"</code> (seconds) and <code>?play</code> in the address plays them in time; an <code>&lt;audio data-sk-track&gt;</code> on the page drives them from a recording. In a Reveal deck, use <code>class="fragment custom"</code> with a <code>data-fragment-index</code> in place of <code>data-step</code>, and call <code>SK.reveal(Reveal)</code> before <code>Reveal.initialize</code>.</p><details open><summary>Copy the code</summary><pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;title&gt;One Rule at a time&lt;/title&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;sketchbook.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;sketchbook-motion.css&quot;&gt;
+&lt;script src=&quot;sketchbook.js&quot; defer&gt;&lt;/script&gt;
+&lt;script src=&quot;sketchbook-motion.js&quot; defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body data-sk=&quot;stage&quot;&gt;
+&lt;div class=&quot;sk-slide sk-paper&quot; data-sk-advance&gt;&lt;div class=&quot;sk-slide-body sk-layer&quot;&gt;
+  &lt;h1 class=&quot;sk-title&quot;&gt;&lt;span class=&quot;sk-hl&quot;&gt;Check the work&lt;/span&gt;&lt;/h1&gt;
+  &lt;p style=&quot;font-size:2em&quot; data-step=&quot;1&quot; data-cue=&quot;say&quot;&gt;Does the software &lt;b id=&quot;w&quot; style=&quot;font-weight:400&quot;&gt;do that&lt;/b&gt;?&lt;/p&gt;
+  &lt;i data-step=&quot;2&quot; data-cue=&quot;mark&quot; data-for=&quot;#w&quot; data-mark=&quot;circle&quot;&gt;&lt;/i&gt;
+&lt;/div&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details></section></div>
+<h3 class="grp">Every action</h3>
+<table class="acts"><tr><th>Who</th><th>Action</th><th>What it says</th><th>Needs</th></tr><tr><td>person</td><td><code>think</code></td><td>Hand to the chin, working it out, and stays that way. Use it when a question is put to the learners.</td><td>a free hand</td></tr><tr><td>person</td><td><code>point</code></td><td>Points across at something and stays pointing. Look over here.</td><td>a free hand</td></tr><tr><td>person</td><td><code>pointLow</code></td><td>Points down and across at something and stays pointing. Look down there.</td><td>a free hand</td></tr><tr><td>person</td><td><code>nod</code></td><td>Two small nods. Yes, agreed, that holds.</td><td>nothing</td></tr><tr><td>person</td><td><code>wave</code></td><td>A wave with an open hand. Hello, welcome, goodbye: good for the moment a person arrives.</td><td>a free hand</td></tr><tr><td>person</td><td><code>sip</code></td><td>Sips from the mug and lowers it. A pause, a break.</td><td>the mug</td></tr><tr><td>person</td><td><code>idea</code></td><td>A finger goes up, and stays up. A tip or an insight. It reads as pointing up, so put what it is about above the person.</td><td>a free hand</td></tr><tr><td>person</td><td><code>cheer</code></td><td>Both arms up and two little bobs, never a jump. A win worth marking: it is big, so use it rarely.</td><td>both hands free</td></tr><tr><td>person</td><td><code>shrug</code></td><td>Shoulders up, palms turned up, head to one side. Not sure yet, who knows, and that is fine.</td><td>both hands free</td></tr><tr><td>cat</td><td><code>swish</code></td><td>One slow swish of the tail.</td><td></td></tr><tr><td>cat</td><td><code>blink</code></td><td>A slow blink.</td><td></td></tr><tr><td>cat</td><td><code>ear</code></td><td>An ear twitches. Something caught its attention.</td><td></td></tr><tr><td>cat</td><td><code>look</code></td><td>Tilts its head at something, both eyes open, and stays looking.</td><td></td></tr><tr><td>cat</td><td><code>wake</code></td><td>An ear twitches, then the eyes open. Start it asleep with pose=&quot;asleep&quot;.</td><td></td></tr><tr><td>dog</td><td><code>wag</code></td><td>A happy wag of the tail.</td><td></td></tr><tr><td>dog</td><td><code>tilt</code></td><td>Tilts its head the other way and stays. A question.</td><td></td></tr><tr><td>dog</td><td><code>blink</code></td><td>One blink.</td><td></td></tr><tr><td>dog</td><td><code>pant</code></td><td>Tongue out, in, out.</td><td></td></tr><tr><td>icon: lightbulb</td><td><code>on</code></td><td>The bulb comes on: an idea lands.</td><td></td></tr><tr><td>icon: gear</td><td><code>turn</code></td><td>One click round: the system moves a step.</td><td></td></tr><tr><td>icon: sprout</td><td><code>grow</code></td><td>Grows out of the pot: progress, starting small.</td><td></td></tr><tr><td>icon: checklist</td><td><code>tick</code></td><td>The ticks go on one at a time: steps done.</td><td></td></tr><tr><td>icon: robot-scan</td><td><code>scan</code></td><td>Looks at the page and marks the line it has read.</td><td></td></tr><tr><td>icon: robot-report</td><td><code>report</code></td><td>The speech bubble pops up with its tick: the result is in.</td><td></td></tr><tr><td>icon: mug</td><td><code>steam</code></td><td>Steam curls up: a warm welcome, a break.</td><td></td></tr><tr><td>icon: magnifier</td><td><code>search</code></td><td>The lens slides down the lines and stops on the one that matters.</td><td></td></tr><tr><td>icon: puzzle</td><td><code>fit</code></td><td>The second piece slides in and clicks.</td><td></td></tr><tr><td>icon: compass</td><td><code>settle</code></td><td>The needle swings a little and settles: finding the way.</td><td></td></tr><tr><td>icon: headphones</td><td><code>play</code></td><td>The sound bars bounce, then rest.</td><td></td></tr><tr><td>icon: chat</td><td><code>reply</code></td><td>A beat of typing, then the reply pops in.</td><td></td></tr><tr><td>icon: laptop</td><td><code>type</code></td><td>Lines of code appear on the screen.</td><td></td></tr><tr><td>icon: page-pencil</td><td><code>write</code></td><td>The pencil writes one more line.</td><td></td></tr><tr><td>icon: books</td><td><code>stack</code></td><td>One more book lands on the stack: sources adding up.</td><td></td></tr><tr><td>icon: sticky-note</td><td><code>stick</code></td><td>One more line goes on the note: a thought captured.</td><td></td></tr></table>
+
 <h2 class="g">Characters</h2>
 <div class="row"><figure class="char"><img src="characters/learner.svg" alt=""><figcaption>A person reading a book with headphones on. Studying, learning, taking something in.<code>characters/learner.svg</code></figcaption></figure>
 <figure class="char"><img src="characters/explainer.svg" alt=""><figcaption>A person pointing up with an idea. Explaining, teaching, a tip or insight.<code>characters/explainer.svg</code></figcaption></figure>
@@ -227,4 +315,23 @@ Add <code>sketchbook.css</code> and <code>sketchbook.js</code> to a page, then p
 
 <h2 class="g">Tokens: type</h2>
 <div class="fonts"><div><div style="font-family:var(--sk-font-title);font-size:28px">Luckiest Guy</div>Big titles only, always in capitals.<code>--sk-font-title</code></div><div><div style="font-family:var(--sk-font-label);font-size:28px">Patrick Hand SC</div>Step labels and section headings.<code>--sk-font-label</code></div><div><div style="font-family:var(--sk-font-body);font-size:28px">Patrick Hand</div>Sentences and captions.<code>--sk-font-body</code></div></div>
-</div></body></html>
+</div>
+<script>
+// The motion section: each card rests on its finished drawing; "Play it" runs its cues in order.
+document.addEventListener('DOMContentLoaded', function () {
+  var cards = Array.from(document.querySelectorAll('.demo.motion'));
+  function cues(card) { return Array.from(card.querySelectorAll('[data-step]')).sort(function (a, b) { return a.dataset.step - b.dataset.step; }); }
+  function land(card) { (card._t || []).forEach(clearTimeout); cues(card).forEach(function (c) { SK.show(c, true); }); }
+  function play(card) {
+    (card._t || []).forEach(clearTimeout);
+    var list = cues(card); list.slice().reverse().forEach(SK.prep);
+    card._t = list.map(function (c, i) { return setTimeout(function () { SK.show(c); }, 350 + i * 1500); });
+  }
+  function landAll() { cards.forEach(land); }
+  landAll(); if (document.fonts) document.fonts.ready.then(landAll);
+  cards.forEach(function (card) { card.nextElementSibling.addEventListener('click', function () { play(card); }); });
+  var still = document.getElementById('still'); still.checked = SK.isStill();
+  still.addEventListener('change', function () { SK.setStill(still.checked); if (still.checked) landAll(); });
+});
+</script>
+</body></html>

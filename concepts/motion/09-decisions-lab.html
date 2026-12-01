@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<title>Motion 9 · Decisions lab</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../kit/sketchbook.css">
+<link rel="stylesheet" href="../../kit/sketchbook-motion.css">
+<link rel="stylesheet" href="demo.css">
+<script src="../../kit/sketchbook.js" defer></script>
+<script src="../../kit/sketchbook-motion.js" defer></script>
+<script src="bench.js" defer></script>
+<script src="demo.js" defer></script>
+<style>
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 1.4em 3em; }
+  .q { border-radius: 8px; padding: 1.1em 1.5em 1.2em; margin-top: 1em; box-shadow: 0 2px 0 color-mix(in oklab, var(--sk-ink) 16%, transparent); }
+  .q h2 { font-family: var(--sk-font-label); font-weight: 400; color: var(--sk-heading); font-size: 1.55em; margin: 0; }
+  .q > p { margin: .2em 0 .6em; max-width: 60em; line-height: 1.3; }
+  .rec { font-weight: 700; color: var(--sk-forest-text); }
+  .rec.no { color: var(--sk-rust-text); }
+  .ctl { display: flex; flex-wrap: wrap; gap: .5em 1.2em; align-items: center; margin: .5em 0; }
+  .ctl b { font-family: var(--sk-font-label); font-weight: 400; color: var(--sk-heading); }
+  .seg { display: inline-flex; flex-wrap: wrap; gap: .35em; }
+  .seg button, .mini { font: inherit; font-family: var(--sk-font-label); cursor: pointer; background: var(--sk-paper); border: 2px solid color-mix(in oklab, var(--sk-ink) 35%, transparent); border-radius: 1em; padding: .1em .8em; color: var(--sk-text); }
+  .seg button[aria-pressed=true] { border-color: var(--sk-deep-teal); background: var(--sk-bubble); box-shadow: inset 0 0 0 1.5px var(--sk-deep-teal); }
+  .seg button:focus-visible, .mini:focus-visible { outline: 2.5px dashed var(--sk-heading); outline-offset: 3px; }
+  .cast { display: flex; align-items: flex-end; justify-content: space-around; gap: 1em; padding: .6em 0 0; }
+  .cast sk-person { height: 230px; } .cast sk-cat, .cast sk-dog { height: 120px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; }
+  .pair figure { margin: 0; text-align: center; } .pair figcaption { font-family: var(--sk-font-label); color: var(--sk-heading); }
+  .pair sk-person { height: 250px; }
+  .cues { display: grid; grid-template-columns: repeat(7, 1fr); gap: .7em; margin-top: .6em; }
+  .cues .cell { text-align: center; }
+  .cues .sk-panel { font-size: .55em; min-height: 9.5em; cursor: pointer; }
+  /* in the lab every arrival takes the same time, so only the movement differs */
+  .cues .sk-in, #bub.sk-in { animation-duration: var(--sk-move) !important; }
+  .cues .cell { outline: 2px dashed color-mix(in oklab, var(--sk-ink) 18%, transparent); outline-offset: 2px; border-radius: 8px; padding-bottom: .3em; }
+  .cues .sk-off { pointer-events: auto; }   /* a blank panel can still be clicked to bring it back */
+  html.sk-still #q-old { transition: none !important; }
+  .cues code { font-family: var(--sk-font-label); font-size: 1.1em; color: var(--sk-heading); }
+  .tok { display: grid; grid-template-columns: 11em 12em 4em 1fr; gap: .5em 1em; align-items: center; }
+  .tok input { accent-color: var(--sk-deep-teal); }
+  .fixes { display: grid; grid-template-columns: repeat(2, 1fr); gap: .6em 2em; margin-top: .4em; }
+  .fix3 { font-size: 1.45em; line-height: 2.4; padding-top: .6em; }
+  .fix3 h3 { font-family: var(--sk-font-label); font-weight: 400; font-size: .8em; color: var(--sk-heading); margin: 0 0 2.1em; line-height: 1.2; }
+  .fix3 .w { position: relative; white-space: nowrap; display: inline-block; line-height: 1.2; }
+  .fix3 .new { position: absolute; left: -.1em; top: -1.05em; font-size: .8em; color: var(--sk-forest-text); white-space: nowrap; }
+  .faded .old { opacity: .38; transition: opacity var(--sk-quick); }
+  .flap { position: absolute; inset: -.12em auto -.1em -.3em; width: max-content; padding: 0 .45em; display: grid; place-items: center; white-space: nowrap; color: var(--sk-forest-text); background: color-mix(in oklab, var(--sk-paper) 97%, var(--sk-ink)); border: 2px solid color-mix(in oklab, var(--sk-ink) 45%, transparent); border-radius: .2em; transform-origin: 8% 0; transition: transform var(--sk-move) var(--sk-ease); box-shadow: 1px 2px 0 color-mix(in oklab, var(--sk-ink) 18%, transparent); }
+  .flap::before { content: ""; position: absolute; left: .5em; top: -.32em; width: 1.5em; height: .5em; background: color-mix(in oklab, var(--sk-highlighter) 85%, var(--sk-mustard)); opacity: .85; transform: rotate(-4deg); }
+  .lifted .flap { transform: rotate(-7deg) translateY(-1.15em); }
+  html.sk-still .flap, html.sk-still .faded .old { transition: none; }
+  @media (max-width: 820px) { .pair, .fixes { grid-template-columns: 1fr; } .cues { grid-template-columns: repeat(2, 1fr); } .tok { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="demo-page" data-sk="lab">
+<header class="demo-top"><a href="index.html">‹ All demos</a><h1>9 · Decisions lab</h1>
+  <p>The choices that are yours to make. Flip each one and look. Our lean is marked, with the reason.</p></header>
+
+<div class="wrap">
+  <div class="demo-hud" style="justify-content:flex-start;padding-left:.2em"></div>
+
+  <section class="q sk-paper">
+    <h2>1 · Should resting lines “boil”?</h2>
+    <p>Redrawing every outline with a slightly different wobble a few times a second gives the shimmer of hand-drawn film. It also means the whole slide never sits still. <span class="rec no">Our lean: no.</span> Turn it on and try to read the paragraph you are reading now. Moving parts already shimmer on their own, because the wobble stays put while the arm passes through it: press “wave” with boil off and watch only the arm.</p>
+    <div class="ctl"><b>Boil</b><span class="seg" id="boil"><button data-v="0" aria-pressed="true">off</button><button data-v="3">3 a second</button><button data-v="6">6 a second</button><button data-v="12">12 a second</button></span>
+      <button class="mini" data-all="wave">wave</button><button class="mini" data-all="nod">nod</button> <span>(boil only affects this row)</span></div>
+    <div class="cast" id="cast1"><sk-person who="waver"></sk-person><sk-cat></sk-cat><sk-person who="explainer"></sk-person><sk-dog></sk-dog><sk-person who="pointer"></sk-person></div>
+  </section>
+
+  <section class="q sk-paper">
+    <h2>2 · Should a resting person blink?</h2>
+    <p>One blink every three to six seconds, nothing else. Watch both for ten seconds. <span class="rec no">Our lean: no.</span> The reviewer would keep it off everywhere: a blink is a cue nobody asked for, while the room is listening. The builder would have allowed it on a questions slide with nothing to read. You decide; the capstone deck does not use it.</p>
+    <div class="pair"><figure><sk-person who="coffee"></sk-person><figcaption>still</figcaption></figure><figure><sk-person who="coffee" idle></sk-person><figcaption>blinks now and then</figcaption></figure></div>
+  </section>
+
+  <section class="q sk-paper">
+    <h2>3 · How many drawings a second?</h2>
+    <p>Hand-drawn animation is usually 12 drawings a second (“on twos”). Fewer looks choppy and charming; more looks smooth and computer-made. The same person does the same action twice: the left one always at 12, the right one at the rate you pick. <span class="rec">Our lean: 12 for people and animals. Things that are not drawn frame by frame (a panel fading in, a meter filling) stay smooth.</span></p>
+    <div class="ctl"><b>Right-hand figure</b><span class="seg" id="fps"><button data-v="6" aria-pressed="true">6</button><button data-v="8">8</button><button data-v="24">24</button><button data-v="60">60 (smooth)</button></span>
+      <button class="mini" data-fps="wave">wave</button><button class="mini" data-fps="idea">idea</button><button class="mini" data-fps="nod">nod</button><button class="mini" data-fps="shrug">shrug</button></div>
+    <div class="pair" id="cast3"><figure><sk-person who="pointer" fps="12"></sk-person><figcaption>12 a second</figcaption></figure><figure><sk-person who="pointer" fps="6" id="fpsfig"></sk-person><figcaption id="fpscap">6 a second</figcaption></figure></div>
+  </section>
+
+  <section class="q sk-paper">
+    <h2>4 · How should a thing arrive?</h2>
+    <p>Seven panels that are identical except for how they arrive, and each takes the same time (the “move” duration below). Click one to replay it. The names are hidden so you judge the movement, not the label. <b>A test worth doing:</b> after each replay, say what the Rule on the panel was. If you can't, the movement won.</p>
+    <div class="ctl"><label class="demo-switch"><input type="checkbox" id="names"> Show the names</label><button class="mini" id="again">blank them all</button></div>
+    <div class="cues" id="cues"></div>
+    <p style="margin-top:.8em"><span class="rec">Our lean: “fade” and “appear” for panels. “pop” only for a speech bubble (judge it here):</span></p>
+    <div class="sk-bubble" id="bub" data-cue="pop" style="font-size:1.2em;display:inline-block;--sk-origin:8% 100%;cursor:pointer" tabindex="0" role="button" aria-label="Replay the bubble pop">“Does she get in?”</div>
+    <h2 style="font-size:1.2em;margin-top:.6em">Timings</h2>
+    <p>Three durations cover everything in these demos. Drag one, then press its sample.</p>
+    <div class="tok" id="tok">
+      <label for="t-quick"><code>quick</code> a small change</label><input id="t-quick" type="range" min="60" max="500" step="10" value="180" data-var="--sk-quick"><output>180ms</output>
+      <span><button class="mini" id="s-quick">sample</button> <span id="q-old" style="transition:opacity var(--sk-quick) ease">an old word steps back</span></span>
+      <label for="t-move"><code>move</code> something arrives</label><input id="t-move" type="range" min="150" max="1200" step="10" value="420" data-var="--sk-move"><output>420ms</output>
+      <span><button class="mini" id="s-move">sample</button> replays the first panel above</span>
+      <label for="t-slow"><code>slow</code> a long stroke</label><input id="t-slow" type="range" min="300" max="2500" step="50" value="900" data-var="--sk-slow"><output>900ms</output>
+      <span><button class="mini" id="rehl">sample</button> <span class="sk-hl" id="hl">the highlighter sweeps</span></span>
+    </div>
+  </section>
+
+  <section class="q sk-paper">
+    <h2>5 · How should a correction look?</h2>
+    <p>Four ways to replace a vague word, all starting from the same sentence. <span class="rec">Our lean: swap it cleanly on most slides. Use the flap only when comparing before and after is the point. Strike only if nothing else is marked on the word.</span></p>
+    <div class="fixes">
+      <div class="fix3" id="f1"><h3>Strike it <button class="mini" data-fix="f1">play</button></h3>…should unlock <span class="w"><span class="old">quickly</span><span class="new sk-off">within one minute</span></span>.</div>
+      <div class="fix3" id="f2"><h3>Fade it back <button class="mini" data-fix="f2">play</button></h3>…should unlock <span class="w"><span class="old">quickly</span><span class="new sk-off">within one minute</span></span>.</div>
+      <div class="fix3" id="f4"><h3>Swap it cleanly <button class="mini" data-fix="f4">play</button></h3>…should unlock <span class="w"><span class="old" id="swap">quickly</span></span>.</div>
+      <div class="fix3" id="f3"><h3>Tracing-paper flap <button class="mini" data-fix="f3">lay it</button> <button class="mini" data-fix="f3lift">lift / lower</button></h3>…should unlock <span class="w"><span class="old">quickly</span><span class="flap sk-off" data-cue="drop">within one minute</span></span>.</div>
+    </div>
+  </section>
+
+  <section class="q sk-paper">
+    <h2>6 · Where does this have to work?</h2>
+    <p>The questions above are about how motion looks. This one decides how much gets built. <span class="rec">Our lean: Reveal decks first, with one test before any piece joins the kit: the finished slide must read the same in still mode and in a PDF or printed export as it does after the motion has played.</span></p>
+    <ul style="margin:.3em 0;line-height:1.35">
+      <li><b>Reveal decks</b> (like the brand guidelines deck): everything here works, through the adapter in demo 4.</li>
+      <li><b>Web pages and course pages:</b> the same pieces work, but what triggers them is a new question (scrolling into view? a button?). Not explored here.</li>
+      <li><b>Google Slides, Keynote, PowerPoint, images:</b> stills only. The kit's SVG files stay exactly as they are.</li>
+      <li><b>Browsers:</b> checked in Chromium only so far. Firefox, Safari and a real projector laptop are still to do, and the wobble filter is the likely risk.</li>
+    </ul>
+  </section>
+
+  <section class="q sk-paper">
+    <h2>7 · Already decided in these demos (say if you disagree)</h2>
+    <ul style="margin:.3em 0;line-height:1.35">
+      <li><b>Motion happens only when the presenter advances</b>, plays once, and stops. Nothing loops.</li>
+      <li><b>One cue per advance.</b> A label may fade in with its mark; otherwise one thing moves.</li>
+      <li><b>Still mode is a switch the presenter controls</b>, on top of the reduced-motion setting on their own laptop. Every step lands finished, with the same words and counts.</li>
+      <li><b>Small travel only.</b> Nothing crosses the slide, zooms, flashes or bounces more than once.</li>
+      <li><b>Slide changes are a fade.</b> The paper slide and page turn in demo 4 are there to show why.</li>
+      <li><b>No change to the resting wobble.</b> Every still frame is the kit's drawing.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = s => document.querySelector(s), $$ = s => Array.from(document.querySelectorAll(s));
+  const wait = ms => new Promise(r => setTimeout(r, SK.isStill() ? 0 : ms));
+  const seg = (id, fn) => $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $$(id + ' button').forEach(x => x.setAttribute('aria-pressed', x === b)); fn(+b.dataset.v); });
+  // 1 boil: only the figures in its own row
+  seg('#boil', v => SK.setBoil(v, $('#cast1')));
+  $$('[data-all]').forEach(b => b.addEventListener('click', () => $$('#cast1 sk-person').forEach((p, i) => setTimeout(() => p.play(b.dataset.all), SK.isStill() ? 0 : i * 120))));
+  // 3 frame rate: the same figure and action, left at 12, right at the chosen rate
+  seg('#fps', v => { $('#fpsfig').setAttribute('fps', v); $('#fpscap').textContent = v === 60 ? '60 a second (smooth)' : v + ' a second'; });
+  $$('[data-fps]').forEach(b => b.addEventListener('click', () => $$('#cast3 sk-person').forEach(p => p.play(b.dataset.fps))));
+  // 4 arrivals: identical panels, one duration, names hidden until asked
+  const styles = [['fade', ''], ['appear', ''], ['pop', ''], ['drop', ''], ['slap', ''], ['stamp', ''], ['appear', 'twos']];
+  const rules = ['A learner can retake a quiz once a day.', 'A lesson unlocks within one minute.', 'A streak ends after two missed days.', 'A coach replies in the same thread.', 'A quiz has at most five questions.', 'A draft is saved every ten seconds.', 'A course shows where you are.'];
+  $('#cues').innerHTML = styles.map(([c, twos], i) => `<div class="cell"><div class="sk-panel sk-teal" data-cue="${c}" ${twos ? 'data-twos' : ''} tabindex="0" role="button" aria-label="Replay arrival ${'ABCDEFG'[i]}"><div class="sk-step"><span class="sk-num">${'ABCDEFG'[i]}</span><span class="sk-label">Rule</span></div><p>${rules[i]}</p></div><button class="mini" data-re="${i}" style="font-size:.85em;margin-top:.3em">replay ${'ABCDEFG'[i]}</button><br><code class="nm" hidden>${c}${twos ? ', on twos' : ''}</code></div>`).join('');
+  $('#cues').addEventListener('click', e => { const b = e.target.closest('[data-re]'); if (b) replay($$('#cues .sk-panel')[+b.dataset.re]); });
+  const replay = el => { SK.prep(el); return wait(250).then(() => SK.show(el)); };
+  const onAct = (host, sel, fn) => { host.addEventListener('click', e => { const p = e.target.closest(sel); if (p) fn(p); }); host.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches(sel)) { e.preventDefault(); fn(e.target); } }); };
+  onAct($('#cues'), '.sk-panel', replay);
+  onAct($('#bub').parentNode, '#bub', replay);
+  $('#names').addEventListener('change', e => $$('#cues .nm').forEach(n => { n.hidden = !e.target.checked; }));
+  $('#again').addEventListener('click', () => $$('#cues .sk-panel').forEach(p => SK.prep(p)));
+  $$('#tok input').forEach(inp => inp.addEventListener('input', () => { document.documentElement.style.setProperty(inp.dataset.var, inp.value + 'ms'); inp.nextElementSibling.textContent = inp.value + 'ms'; }));
+  $('#rehl').addEventListener('click', async () => { const c = { dataset: { cue: 'sweep', for: '#hl' } }; if (SK.isStill()) return SK.show(c, true); SK.prep(c); await wait(250); SK.show(c); });
+  $('#s-move').addEventListener('click', () => replay($('#cues .sk-panel')));
+  $('#s-quick').addEventListener('click', () => { const o = $('#q-old'); o.style.opacity = o.style.opacity === '0.38' ? '1' : '0.38'; });
+  // 5 corrections: the same sentence four ways
+  const showNew = el => { el.dataset.cue = 'write'; SK.prep(el); SK.show(el); };
+  const hideNew = el => { el.classList.add('sk-off'); el.classList.remove('sk-in', 'sk-done'); };
+  $$('[data-fix]').forEach(b => b.addEventListener('click', async () => {
+    const k = b.dataset.fix;
+    if (k === 'f1') { const o = $('#f1 .old'), n = $('#f1 .new'); SK.unmark(o); hideNew(n); await wait(300); await SK.mark(o, 'strike', { colour: 'ink' }); showNew(n); }
+    if (k === 'f2') { const n = $('#f2 .new'); $('#f2').classList.remove('faded'); hideNew(n); await wait(300); $('#f2').classList.add('faded'); showNew(n); }
+    if (k === 'f4') { const o = $('#swap'); o.textContent = 'quickly'; o.style.color = ''; await wait(300); o.textContent = 'within one minute'; o.style.color = 'var(--sk-forest-text)'; if (!SK.isStill()) o.animate([{ opacity: 0.15 }, { opacity: 1 }], { duration: 260 }); }
+    if (k === 'f3') { $('#f3').classList.remove('lifted'); replay($('#f3 .flap')); }
+    if (k === 'f3lift') { $('#f3 .flap').classList.remove('sk-off'); $('#f3').classList.toggle('lifted'); }
+  }));
+});
+</script>
+</body>
+</html>

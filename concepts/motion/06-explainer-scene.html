@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<title>Motion 6 · A small explainer scene</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../kit/sketchbook.css">
+<link rel="stylesheet" href="../../kit/sketchbook-motion.css">
+<link rel="stylesheet" href="demo.css">
+<script src="../../kit/sketchbook.js" defer></script>
+<script src="../../kit/sketchbook-motion.js" defer></script>
+<script src="bench.js" defer></script>
+<script src="demo.js" defer></script>
+<style>
+  .rule { align-self: center; font-size: 1.9em; margin: .5em 0 0; }
+  .rule b { font-weight: 400; position: relative; }
+  .scene { flex: 1; min-height: 0; display: grid; grid-template-columns: 9.5em 1fr 11em; align-items: end; gap: 1em; padding: 0 1.5em .6em; }
+  .mid { align-self: stretch; display: flex; flex-direction: column; justify-content: flex-end; gap: 1.6em; padding-bottom: 5.4em; }
+  .mid .sk-bubble { font-size: 1.45em; margin: 0 4em 0 0; order: 0; }
+  .vote { display: flex; flex-wrap: wrap; gap: .5em 3.4em; align-items: center; justify-content: center; margin-right: 4em; }
+  .vote .ask { font-family: var(--sk-font-label); color: var(--sk-heading); font-size: 1.4em; flex-basis: 100%; text-align: center; white-space: nowrap; }
+  .opt { position: relative; isolation: isolate; font-family: var(--sk-font-label); font-size: 1.6em; white-space: nowrap; padding: .2em 1.1em .1em; transition: opacity var(--sk-quick) ease; }
+  .opt::before { content: ""; position: absolute; inset: 0; z-index: -1; border: 3px solid var(--sk-line); border-radius: .5em; filter: url(#sk-wobble-soft); background: var(--sk-paper); }
+  /* Both answers stay readable. The right one gets the highlighter, a tick, and its reason in words. */
+  .settled #yes::before { background: var(--sk-highlighter); }
+  /* Second round: the first answer steps back, and the vote opens again. */
+  .again #yes::before { background: var(--sk-paper); }
+  .again #yes > .sk-mark { opacity: 0; }
+  .again.settled2 #no::before { background: var(--sk-highlighter); }
+  #what { position: relative; }
+  html.sk-still .opt { transition: none; }
+  .robot { display: flex; flex-direction: column; align-items: center; }
+  .robot sk-icon { height: 10.5em; }
+  .robot small, .who { font-family: var(--sk-font-label); font-size: 1.15em; color: var(--sk-heading); text-align: center; display: block; }
+</style>
+</head>
+<body class="demo-page" data-sk="stage">
+<header class="demo-top"><a href="index.html">‹ All demos</a><h1>6 · A small explainer scene</h1>
+  <p>A person, the robot and one Rule. The slide stops for the room to guess, twice. Nine steps; the figures never move.</p></header>
+
+<div class="demo-frame"><div class="sk-slide sk-paper"><div class="sk-slide-body sk-layer" id="layer">
+  <h2 class="sk-section" style="margin:0">Who is right?</h2>
+  <div class="sk-ribbon rule" data-step="1"><span class="sk-kicker">Rule:</span> A learner can <b id="word">retake</b> a quiz once a day.</div>
+  <div class="scene">
+    <div><sk-person who="pointer" id="bo" style="height:13em"></sk-person><span class="who">Bo</span></div>
+    <div class="mid">
+      <div class="sk-bubble" data-step="2" data-cue="pop" style="--sk-origin:6% 100%">“Mia failed <span id="what">the quiz</span> at 9:00. She tries again at <span class="sk-em">9:05</span>. Does she get in?”</div>
+      <div class="vote" data-step="3" data-cue="fade">
+        <span class="ask" id="ask">What do you think?</span>
+        <span class="opt" id="yes">She gets in</span>
+        <span class="opt" id="no">She is locked out</span>
+      </div>
+    </div>
+    <div class="robot"><sk-icon name="robot-scan" id="robot" aria-label="the agent, a friendly robot reading a page"></sk-icon><small>the agent</small></div>
+  </div>
+  <div class="sk-ribbon" style="position:absolute;left:50%;bottom:1.1em;transform:translateX(-50%);margin:0;font-size:1.25em;white-space:nowrap" data-step="9" data-cue="fade"><span class="sk-kicker">Then:</span> write both down as Examples, so nobody has to guess again.</div>
+
+  <i data-step="4" data-cue="mark" data-for="#word" data-mark="circle" data-pen></i>
+  <i data-step="5" data-cue="mark" data-for="#yes" data-mark="tick"></i>
+  <i data-step="5" data-cue="class" data-for="#layer" data-class="settled"></i>
+  <i data-step="5" data-cue="text" data-for="#ask" data-text="9:00 was her first try. 9:05 is her one retake today."></i>
+  <i data-step="6" data-cue="text" data-for="#what" data-text="<span class='sk-hl'>her first retake</span>"></i>
+  <i data-step="6" data-cue="class" data-for="#layer" data-class="again"></i>
+  <i data-step="6" data-cue="text" data-for="#ask" data-text="One thing changed. What do you think now?"></i>
+  <i data-step="7" data-cue="mark" data-for="#what" data-mark="underline" data-colour="coral"></i>
+  <i data-step="8" data-cue="mark" data-for="#no" data-mark="tick"></i>
+  <i data-step="8" data-cue="class" data-for="#layer" data-class="settled2"></i>
+  <i data-step="8" data-cue="text" data-for="#ask" data-text="9:00 was already her retake. 9:05 waits for tomorrow."></i>
+</div></div></div>
+<div class="demo-hud"></div>
+
+<section class="demo-notes">
+  <h2>What this shows</h2>
+  <p>A whole explainer from kit pieces: a ribbon for the Rule, a bubble for the question, one person, the robot icon, and a few ink marks. The motion follows the talk. Bo asks (2). The choices appear and the slide waits while the room guesses (3: nothing moves until you advance). The word that settles it is circled (4). The answer gets its tick, with the reason in words (5).</p>
+  <p>Then the twist. One phrase in the question changes (6) and is underlined (7), the vote opens again, and the same Rule now gives the opposite answer (8). Step 9 is the takeaway.</p>
+  <h2>Why a pause is a building block</h2>
+  <p>"One cue per advance" also means the presenter controls the silence. A prediction step is the cheapest piece of motion design there is: it is the absence of motion, at the moment people are thinking.</p>
+  <h2>What was cut after review</h2>
+  <ul>
+    <li><b>The agent "reading" before the circle.</b> A small mark on the robot's page meant little on its own. The circle carries the discovery.</li>
+    <li><b>Bo talking and nodding.</b> The bubble does the talking. A nod changes nothing in still mode, so it was decoration. Both figures now stand still for the whole scene: they are there to say who is asking and who is answering.</li>
+    <li><b>An answer without a reason.</b> The tick alone gave the verdict but not the why, which matters most from the back row. The reason now replaces "What do you think?" on the same advance.</li>
+  </ul>
+  <h2>Options to decide</h2>
+  <ul>
+    <li><b>Does the robot get to be a character?</b> Here it is the kit's robot-scan icon, enlarged and still. That keeps it a doodle and not a mascot. A robot puppet with arms would be more fun and more of a mascot.</li>
+    <li><b>Who draws the circle?</b> The pen appears from nowhere, as in demo 2. It is the only moving thing on that advance, so it reads as "this is the word".</li>
+  </ul>
+</section>
+</body>
+</html>

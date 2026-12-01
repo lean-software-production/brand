@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<title>Motion 5 · Every icon gets one small thing</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../kit/sketchbook.css">
+<link rel="stylesheet" href="../../kit/sketchbook-motion.css">
+<link rel="stylesheet" href="demo.css">
+<script src="../../kit/sketchbook.js" defer></script>
+<script src="../../kit/sketchbook-motion.js" defer></script>
+<script src="bench.js" defer></script>
+<script src="demo.js" defer></script>
+<style>
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 1.4em; }
+  h2.lab { font-family: var(--sk-font-label); font-weight: 400; color: var(--sk-heading); font-size: 1.4em; margin: 1.1em 0 .4em; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: .9em; }
+  .ic { border-radius: 8px; padding: .8em .8em .7em; display: flex; flex-direction: column; align-items: center; gap: .3em; text-align: center; box-shadow: 0 2px 0 color-mix(in oklab, var(--sk-ink) 16%, transparent); }
+  .ic sk-icon { height: 118px; cursor: pointer; }
+  .ic b { font-family: var(--sk-font-label); font-weight: 400; font-size: 1.15em; color: var(--sk-heading); }
+  .ic small { line-height: 1.15; min-height: 2.3em; }
+  .ic .row { display: flex; gap: .4em; margin-top: .2em; }
+  .ic .sk-btn { font-size: .9em; padding: .3em .8em .25em; }
+  .bar { display: flex; gap: 1em; align-items: center; flex-wrap: wrap; margin-top: .6em; }
+  .bar .sk-btn { font-size: 1em; }
+  .big { display: grid; grid-template-columns: 300px 1fr; gap: 1.6em; align-items: center; border-radius: 8px; padding: 1em 1.6em; box-shadow: 0 2px 0 color-mix(in oklab, var(--sk-ink) 16%, transparent); margin-top: .8em; }
+  .big sk-icon { height: 280px; }
+  .big h3 { font-family: var(--sk-font-label); font-weight: 400; font-size: 1.7em; margin: 0; color: var(--sk-heading); }
+  .big p { font-size: 1.2em; margin: .2em 0 .6em; }
+  @media (max-width: 700px) { .big { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="demo-page" data-sk="lab">
+<header class="demo-top"><a href="index.html">‹ All demos</a><h1>5 · Every icon gets one small thing</h1>
+  <p>Click an icon. Sixteen of the kit's icons have one short action that says what they mean. Four were tried and cut; they are at the bottom, with the reason.</p></header>
+
+<div class="wrap">
+  <div class="big sk-paper">
+    <sk-icon name="lightbulb" id="big"></sk-icon>
+    <div>
+      <h3 id="bigname">lightbulb</h3>
+      <p id="bigabout"></p>
+      <div class="bar" style="margin:0">
+        <button class="sk-btn" id="bigact" type="button">Play</button>
+        <button class="sk-btn sk-secondary" id="bigdraw" type="button">Draw itself</button>
+        <button class="sk-btn sk-secondary" id="bigbefore" type="button">Show the “before”</button>
+      </div>
+      <div class="demo-hud" style="justify-content:flex-start;padding-left:0"></div>
+    </div>
+  </div>
+  <div id="groups"></div>
+</div>
+
+<section class="demo-notes">
+  <h2>What this shows</h2>
+  <p>Icons explain steps better than people do, so this is where motion earns the most. Each action is a change you could describe in a sentence: the bulb comes on, the piece clicks in, the needle settles. It plays once on the presenter's advance and the icon ends as the kit's still drawing, so a slide looks right in still mode, in a PDF, and as an <span class="demo-code">&lt;img&gt;</span>.</p>
+  <h2>How it is built</h2>
+  <p>The parts come straight from <span class="demo-code">src/icons.py</span>, so nothing is redrawn. The only change is that each part keeps its own element (<span class="demo-code">.i0</span>, <span class="demo-code">.i1</span>…), where the kit merges them. The wobble is applied after the part moves, so a turning gear keeps a hand-drawn edge without the wobble turning with it.</p>
+  <h2>Options to decide</h2>
+  <ul>
+    <li><b>“Draws itself” for everything?</b> It works on every icon for free, and it is lovely the first time. But it is the same trick each time, and it says nothing about the idea. Suggested rule: an icon's own action when it has one that fits the point being made; draw-on only for a slide's single hero picture.</li>
+    <li><b>Ink first, then the wash.</b> Draw-on inks the outline in the order the parts were written, then the colour bleeds in. Where one object sits in front of another (the robot's page), the front one waits its turn so no line shows through.</li>
+    <li><b>The test each action had to pass.</b> It says what the icon means; the picture reads as a still both before and after; and only a small part moves. Most actions add one thing to a drawing that is already there (one more book, one more line, one tick) and do not start from blank paper.</li>
+    <li><b>What was cut, and why.</b> The car and the kite moved the whole picture as one stiff piece. The robot's blink and the owl's blink were pleasant and taught nothing. Still drawings do those jobs.</li>
+  </ul>
+  <h2>How a slide asks for it</h2>
+  <p><span class="demo-code">&lt;sk-icon name="sprout" id="s"&gt;</span> then <span class="demo-code">&lt;i data-step="3" data-cue="icon" data-for="#s" data-act="grow"&gt;</span>. From script: <span class="demo-code">s.play("grow")</span>.</p>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = s => document.querySelector(s), acts = n => SK.ICON_ACTS[n] || { draw: { about: 'No action of its own yet, so it draws itself on.' } };   // an icon added to the kit since (the clock) has no action
+  const own = n => Object.keys(acts(n))[0];
+  const isCut = n => !!acts(n)[own(n)].cut;
+  const card = n => { const a = own(n), c = acts(n)[a].cut;
+    return `<div class="ic sk-paper"><sk-icon name="${n}" tabindex="0" role="button" aria-label="Play ${n}: ${a}"></sk-icon><b>${n} · ${a}</b><small>${c ? '<b style="font-family:inherit;font-size:1em;color:var(--sk-rust-text)">Cut:</b> ' + c : acts(n)[a].about}</small></div>`; };
+  const every = Object.values(SK.data.iconGroups).flat();
+  $('#groups').innerHTML = Object.entries(SK.data.iconGroups).map(([g, names]) => { const keep = names.filter(n => !isCut(n)); return keep.length ? `<h2 class="lab">${g}</h2><div class="grid">` + keep.map(card).join('') + '</div>' : ''; }).join('') +
+    '<h2 class="lab">Cut after review: these four stay as still drawings</h2><div class="grid">' + every.filter(isCut).map(card).join('') + '</div>';
+  // Show the "before" for a moment, then play. A newer choice on the same icon cancels one that is still waiting.
+  const once = (icon, act) => { const turn = icon._turn = (icon._turn || 0) + 1; icon.prep(act); return new Promise(r => setTimeout(r, SK.isStill() ? 0 : 260)).then(() => { if (icon._turn === turn) return icon.play(act); }); };
+  let cur = 'lightbulb';
+  function load(n) {
+    cur = n; const a = own(n);
+    $('#big').outerHTML = `<sk-icon name="${n}" id="big"></sk-icon>`;
+    $('#bigname').textContent = `${n} · ${a}`; $('#bigabout').textContent = (acts(n)[a].cut ? 'Cut: ' + acts(n)[a].cut + ' ' : acts(n)[a].about + ' ') + SK.data.iconAbout[n];
+    $('#bigact').textContent = 'Play “' + a + '”';
+  }
+  $('#groups').addEventListener('click', e => { const i = e.target.closest('sk-icon'); if (!i) return; load(i.name); once(i, own(i.name)); once($('#big'), own(i.name)); });
+  $('#groups').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('sk-icon')) { e.preventDefault(); e.target.click(); } });
+  $('#bigact').addEventListener('click', () => once($('#big'), own(cur)));
+  $('#bigdraw').addEventListener('click', () => once($('#big'), 'draw'));
+  $('#bigbefore').addEventListener('click', () => { const b = $('#big'); b._turn = (b._turn || 0) + 1; b.prep(own(cur)); });
+  load('lightbulb');
+});
+</script>
+</body>
+</html>

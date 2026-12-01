@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion 10 · One Rule at a time: a short deck made from the pieces</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="../../kit/sketchbook.css">
+<link rel="stylesheet" href="../../kit/sketchbook-motion.css">
+<link rel="stylesheet" href="demo.css">
+<script src="../../kit/sketchbook.js" defer></script>
+<script src="../../kit/sketchbook-motion.js" defer></script>
+<script src="bench.js" defer></script>
+<script src="demo.js" defer></script>
+<style>
+  /* Same deck styles as the brand guidelines deck (index.html at the repo root). */
+  html, body, .reveal-viewport { background: var(--sk-paper); }
+  .reveal { font-family: var(--sk-font-body); color: var(--sk-ink); }
+  .reveal .slides section { font-size: 26px; text-align: left; height: 100%; box-sizing: border-box; padding: 30px 10px 20px; display: flex !important; flex-direction: column; }
+  .reveal .slides section.center { justify-content: center; align-items: center; text-align: center; }
+  .reveal .sk-panel::before { border-width: 4px; }
+  .reveal .sk-bubble::before { border-width: 5px; } .reveal .sk-bubble::after { border-right-width: 5px; border-bottom-width: 5px; }
+  .reveal .progress { color: var(--sk-mustard); height: 5px; }
+  .reveal .controls { color: var(--sk-deep-teal); }
+  .reveal .slide-number { background: transparent; color: var(--sk-deep-teal); font-family: var(--sk-font-label); font-size: 20px; }
+  .reveal .fragment.custom { transition: none; }
+  .reveal .sk-hl { transition: background-size var(--sk-slow) var(--sk-ease); }
+  .kicker { font-family: var(--sk-font-label); color: var(--sk-rust-text); font-size: 1.5em; margin: 0 0 .2em; }
+  .lede { font-size: 1.9em; line-height: 1.35; color: var(--sk-body-text); margin: .3em 0; }
+  .lede b { font-weight: 400; position: relative; white-space: nowrap; }
+  code { font-family: ui-monospace, monospace; font-size: .8em; }
+  .corner { position: absolute; left: 40px; bottom: 26px; }
+  .corner.r { left: auto; right: 120px; }
+  /* the phrase that holds its place across the match cut */
+  .match { position: absolute; left: 150px; top: 330px; font-size: 3.6em; white-space: nowrap; color: var(--sk-ink-title); }
+  .above { position: absolute; left: 150px; top: 250px; font-size: 1.9em; color: var(--sk-body-text); }
+  .below { position: absolute; left: 150px; top: 490px; right: 60px; }
+  .ex { font-size: 1.65em; line-height: 1.6; margin-left: 1.6em; position: relative; width: fit-content; }
+  .vote { display: flex; gap: 3.6em; align-items: center; justify-content: center; margin-top: 1.4em; }
+  .opt { position: relative; isolation: isolate; font-family: var(--sk-font-label); font-size: 1.8em; white-space: nowrap; padding: .2em 1.1em .1em; transition: opacity var(--sk-quick) ease; }
+  .opt::before { content: ""; position: absolute; inset: 0; z-index: -1; border: 4px solid var(--sk-line); border-radius: .5em; filter: url(#sk-wobble-soft); background: var(--sk-paper); }
+  /* Both answers stay readable. The right one gets the highlighter, a tick, and its reason in words. */
+  .settled #yes::before { background: var(--sk-highlighter); }
+  .why { font-family: var(--sk-font-label); color: var(--sk-heading); font-size: 1.6em; text-align: center; margin-top: 1em; min-height: 1.3em; }
+  .chart { width: 760px; margin: 10px auto 0; position: relative; }
+  .chart svg { width: 100%; height: auto; overflow: visible; }
+  .chart text { font-family: var(--sk-font-body); fill: var(--sk-text); font-size: 17px; }
+  .chart text.v { font-size: 20px; fill: var(--sk-ink-title); }
+  .chart text.ax { font-family: var(--sk-font-label); font-size: 15px; }
+  .callout { position: absolute; right: 30px; top: 6px; font-family: var(--sk-font-label); font-size: 1.6em; white-space: nowrap; }
+  .panelbar { position: fixed; z-index: 40; left: 12px; bottom: 12px; display: flex; gap: .8em; align-items: center; font-family: var(--sk-font-label); font-size: 17px; background: color-mix(in oklab, var(--sk-paper) 92%, transparent); border: 2px solid color-mix(in oklab, var(--sk-ink) 30%, transparent); border-radius: 12px; padding: .35em .8em; color: var(--sk-text); }
+  .panelbar a { color: var(--sk-blue-text); text-decoration: none; }
+  .panelbar label { display: inline-flex; gap: .3em; align-items: center; cursor: pointer; }
+  .panelbar input { accent-color: var(--sk-deep-teal); width: 1.1em; height: 1.1em; }
+  html.sk-still .opt { transition: none; }
+  a { color: var(--sk-blue-text); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+  <!-- 1 · title: it starts finished. One hello. -->
+  <section class="center">
+    <p class="kicker">A five-minute talk, made from the motion pieces</p>
+    <h1 class="sk-title" style="font-size:5em"><span class="sk-burst"><span class="sk-hl">One Rule at a time</span></span></h1>
+    <p class="lede" style="font-size:1.6em">Press <b>→</b>. Every press does one thing.</p>
+    <sk-person who="waver" id="anna" class="corner r" style="height:300px"></sk-person>
+    <i class="fragment custom" data-fragment-index="0" data-cue="act" data-for="#anna" data-act="wave"></i>
+  </section>
+
+  <!-- 2 · a definition; ends on the phrase that the next slide keeps -->
+  <section data-match="hand">
+    <h2 class="sk-section" style="font-size:2.6em;margin:0">Start with a spec</h2>
+    <p class="lede" style="margin:.5em 150px 0">A spec is a written description of what the software should do.</p>
+    <p class="above fragment custom" data-fragment-index="0" data-cue="fade">Each Rule in it needs an Example you can</p>
+    <span class="match fragment custom" data-fragment-index="0" data-cue="fade" id="m1">check by hand</span>
+    <i class="fragment custom" data-fragment-index="1" data-cue="mark" data-for="#m1" data-mark="circle" data-pen></i>
+  </section>
+
+  <!-- 3 · match cut: the circled phrase stays exactly where it was; the page around it changes.
+       data-match only removes the fade between the two slides. The phrase must sit at the same position, in the same type, with the same finished mark, on both. -->
+  <section data-match="hand">
+    <h2 class="sk-section" style="font-size:2.6em;margin:0">Two worked Examples, and a close call</h2>
+    <p class="lede" style="margin:.5em 150px 0"><span class="sk-kicker" style="font-family:var(--sk-font-label);color:var(--sk-rust-text)">Rule:</span> the next lesson unlocks within one minute of finishing Lesson 3.</p>
+    <p class="above">Examples we can</p>
+    <span class="match" id="m2">check by hand</span>
+    <i data-cue="mark" data-auto="instant" data-for="#m2" data-mark="circle"></i>
+    <div class="below">
+      <div class="ex fragment custom" data-fragment-index="0" data-cue="fade" id="x1">Finishes at 10:00. We watch the clock: unlocked at 10:00:20.</div>
+      <div class="ex fragment custom" data-fragment-index="1" data-cue="fade" id="x2">Still on Lesson 3 at 10:00. We look again at 10:02: still locked.</div>
+      <div class="ex fragment custom" data-fragment-index="2" data-cue="fade" id="x3">Finishes at 10:00. Unlocked at <b id="late" style="font-weight:400;position:relative">10:01:01</b>. Does the Rule hold?</div>
+      <i class="fragment custom" data-fragment-index="0" data-cue="mark" data-for="#x1" data-mark="tick"></i>
+      <i class="fragment custom" data-fragment-index="1" data-cue="mark" data-for="#x2" data-mark="tick"></i>
+      <i class="fragment custom" data-fragment-index="3" data-cue="mark" data-for="#late" data-mark="underline" data-colour="coral"></i>
+      <span class="fragment custom" data-fragment-index="3" data-cue="fade" style="font-family:var(--sk-font-label);font-size:1.5em;color:var(--sk-coral-text);margin-left:2em">No. One second late is late. “Within one minute” means it.</span>
+    </div>
+  </section>
+
+  <!-- 4 · a prediction pause: the choices are there on arrival. One optional hint, then the answer. -->
+  <section id="layer4">
+    <h2 class="sk-section" style="font-size:2.6em;margin:0">Now you try</h2>
+    <div class="sk-ribbon" style="align-self:center;font-size:2em;margin-top:.5em"><span class="sk-kicker">Rule:</span> A learner can <b id="word" style="font-weight:400;position:relative">retake</b> a quiz once a day.</div>
+    <p class="lede" style="text-align:center;margin-top:1.1em">Mia failed the quiz at 9:00. She tries again at 9:05.</p>
+    <div class="vote"><span class="opt" id="yes">She gets in</span><span class="opt" id="no">She is locked out</span></div>
+    <p class="why"><span class="fragment custom" data-fragment-index="1" data-cue="fade">9:00 was her first try. 9:05 is her one retake today.</span></p>
+    <i class="fragment custom" data-fragment-index="0" data-cue="mark" data-for="#word" data-mark="circle"></i>
+    <i class="fragment custom" data-fragment-index="1" data-cue="mark" data-for="#yes" data-mark="tick"></i>
+    <i class="fragment custom" data-fragment-index="1" data-cue="class" data-for="#layer4" data-class="settled"></i>
+  </section>
+
+  <!-- 5 · one small chart -->
+  <section>
+    <h2 class="sk-section" style="font-size:2.6em;margin:0">Five weeks of small steps</h2>
+    <div class="chart">
+      <p class="lede" style="font-size:1.5em;margin:0">Examples that hold, out of 10, at the end of each week</p>
+      <svg id="bars" viewBox="0 0 470 290" role="img" aria-label="Bar chart: Examples that hold out of 10. Week 1: 2. Week 2: 3. Week 3: 5. Week 4: 8. Week 5: 10."></svg>
+    </div>
+  </section>
+
+  <!-- 6 · the win, with the one animal moment -->
+  <section class="center">
+    <div class="sk-ribbon fragment custom" data-fragment-index="0" data-cue="fade" style="font-size:2.6em"><span class="sk-tick" role="img" aria-label="passed"></span> <span class="sk-kicker">Check passed.</span></div>
+    <p class="lede" style="margin-top:1.2em">That's your first Rule passing. Then the next one.</p>
+    <sk-dog id="dog" class="corner" style="height:190px"></sk-dog>
+    <i class="fragment custom" data-fragment-index="0" data-cue="act" data-for="#dog" data-act="wag"></i>
+  </section>
+
+  <!-- 7 · questions. The cat's wake is there if you want it; skip it and nothing is missing. -->
+  <section class="center">
+    <h1 class="sk-title" style="font-size:4.4em"><span class="sk-hl">Any questions?</span></h1>
+    <sk-cat id="cat" pose="asleep" class="corner r" style="height:170px" aria-label="a cat asleep in the corner"></sk-cat>
+    <i class="fragment custom" data-fragment-index="0" data-cue="act" data-for="#cat" data-act="wake"></i>
+  </section>
+
+  <!-- 8 · not part of the talk: what the deck used -->
+  <section>
+    <h2 class="sk-section" style="font-size:2.4em;margin:0">After the talk: what this deck used</h2>
+    <ul style="font-size:1.45em;line-height:1.45;margin:.6em 120px 0;color:var(--sk-body-text)">
+      <li><b>One hello</b> (slide 1): a wave, on the first press.</li>
+      <li><b>A match cut</b> (slides 2 to 3): the circled phrase holds its place while the page changes. Both slides share <code>data-match</code>, which removes the fade; the phrase sits at the same spot on both.</li>
+      <li><b>Ticks on real Examples</b> (slide 3), and one Example that fails by a second.</li>
+      <li><b>A prediction pause</b> (slide 4): nothing moves until you press. One press is an optional hint.</li>
+      <li><b>An honest chart</b> (slide 5): bars stop at their true height; each number is written.</li>
+      <li><b>One wag</b> (slide 6), in the same press as the news. <b>One cat</b> (slide 7), only if you press.</li>
+      <li><b>Still mode</b> (bottom left) tells the same talk with no movement. So does <a href="?print-pdf">the print view</a>.</li>
+    </ul>
+  </section>
+
+</div></div>
+
+<div class="panelbar">
+  <a href="index.html">‹ All demos</a>
+  <label><input type="checkbox" id="still"> still mode</label>
+</div>
+
+<script>
+// The chart is built while the page is parsed, so its fragments exist before Reveal starts.
+(function () {
+  const INK = '#2a2724', base = 240, vals = [2, 3, 5, 8, 10], bw = 46, k = 19, xs = i => 62 + i * 88;
+  let wash = '', ink = '', labels = '';
+  vals.forEach((v, i) => {
+    const x = xs(i) - bw / 2, y = base - v * k, d = `M${x} ${base} L${x} ${y + 3} Q${x} ${y} ${x + 3} ${y} L${x + bw - 3} ${y} Q${x + bw} ${y} ${x + bw} ${y + 3} L${x + bw} ${base}`;
+    const idx = i < 4 ? 0 : 1, cue = `class="fragment custom" data-fragment-index="${idx}" data-cue="grow"`;
+    wash += `<g ${cue}><path d="${d} Z" fill="${i === 4 ? '#F76C37' : '#039695'}"><title>Week ${i + 1}: ${v} of 10 Examples hold</title></path></g>`;
+    ink += `<g ${cue}><path d="${d}"/></g>`;
+    labels += `<text class="ax fragment custom" data-fragment-index="${idx}" data-cue="fade" x="${xs(i)}" y="${base + 24}" text-anchor="middle">week ${i + 1}</text>` +
+      `<text class="v fragment custom" data-fragment-index="${idx}" data-cue="fade" x="${i === 4 ? xs(i) + 20 : xs(i)}" y="${y - 10}" text-anchor="${i === 4 ? 'end' : 'middle'}">${i === 4 ? '10 of 10 hold' : v}</text>`;
+  });
+  document.getElementById('bars').innerHTML = `<g opacity=".6" filter="url(#sk-chart-wash)" transform="translate(3 3)">${wash}</g>` +
+    `<g fill="none" stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" filter="url(#sk-wobble-line)">${ink}</g>` +
+    `<g fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round" filter="url(#sk-wobble-line)"><path d="M26 ${base} L460 ${base}"/></g><text class="ax" x="14" y="${base + 5}" text-anchor="middle">0</text>` + labels;
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    SK.reveal(Reveal);
+    Reveal.initialize({ width: 1600, height: 900, margin: 0.04, hash: true, slideNumber: 'c/t', transition: 'fade', center: false, pdfSeparateFragments: false });
+    const still = document.getElementById('still');
+    still.checked = document.documentElement.classList.contains('sk-still');
+    still.addEventListener('change', () => { still.blur(); SK.setStill(still.checked); });
+    still.addEventListener('click', () => still.blur());
+  });
+</script>
+</body>
+</html>

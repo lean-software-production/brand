@@ -1,0 +1,27 @@
+/* Motion demos only: the page around a demo slide. Not part of the kit. */
+/* ---------- demo pages ---------- */
+body.demo-page { margin: 0; min-height: 100vh; background: color-mix(in oklab, var(--sk-paper), var(--sk-ink) 7%); color: var(--sk-text); font-family: var(--sk-font-body); font-size: 18px; }
+.demo-top { display: flex; align-items: baseline; gap: 1em; padding: .7em 1.4em .2em; max-width: 1500px; margin: 0 auto; }
+.demo-top a { color: var(--sk-blue-text); font-family: var(--sk-font-label); font-size: 1.1em; text-decoration: none; }
+.demo-top h1 { font-family: var(--sk-font-label); font-weight: 400; font-size: 1.5em; margin: 0; color: var(--sk-heading); }
+.demo-top p { margin: 0; color: var(--sk-text); flex: 1; }
+.demo-frame { width: min(94vw, calc((100vh - 12.5em) * 16 / 9)); min-width: 320px; margin: .5em auto 0; box-shadow: 0 2px 0 color-mix(in oklab, var(--sk-ink) 18%, transparent), 0 14px 30px color-mix(in oklab, var(--sk-ink) 14%, transparent); border-radius: 6px; cursor: pointer; }
+.demo-frame .sk-slide-body { position: relative; }
+.sk-layer { position: relative; }
+.demo-hud { display: flex; align-items: center; justify-content: center; gap: .9em; padding: .9em 1em .3em; flex-wrap: wrap; }
+.demo-hud .sk-btn { font-size: 1em; }
+.demo-hud .sk-btn:disabled { opacity: .35; cursor: default; }
+.demo-count { font-family: var(--sk-font-label); min-width: 6.5em; text-align: center; }
+.demo-switch { display: inline-flex; align-items: center; gap: .4em; cursor: pointer; font-family: var(--sk-font-label); }
+.demo-switch input { width: 1.2em; height: 1.2em; accent-color: var(--sk-deep-teal); }
+.demo-switch small { font-family: var(--sk-font-body); color: var(--sk-text); opacity: .8; }
+.demo-notes { max-width: 62em; margin: .2em auto 2em; padding: 0 1.4em; line-height: 1.35; }
+.demo-notes h2 { font-family: var(--sk-font-label); font-weight: 400; color: var(--sk-heading); font-size: 1.25em; margin: .8em 0 .1em; }
+.demo-notes p, .demo-notes li { margin: .2em 0; }
+.demo-notes code, .demo-code { font-family: ui-monospace, monospace; font-size: .78em; background: color-mix(in oklab, var(--sk-paper), var(--sk-ink) 4%); padding: .05em .3em; border-radius: 4px; }
+kbd { font-family: ui-monospace, monospace; font-size: .8em; border: 1.5px solid var(--sk-ink); border-radius: 4px; padding: 0 .35em; background: var(--sk-paper); }
+
+
+/* print and PDF: the presenter's controls stay off the page */
+html.reveal-print .panelbar, html.print-pdf .panelbar { display: none !important; }
+@media print { .panelbar, .demo-hud, .demo-top { display: none !important; } }

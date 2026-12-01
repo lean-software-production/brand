@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion 4 · In a Reveal deck, with four ways to change slide</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="../../kit/sketchbook.css">
+<link rel="stylesheet" href="../../kit/sketchbook-motion.css">
+<link rel="stylesheet" href="demo.css">
+<script src="../../kit/sketchbook.js" defer></script>
+<script src="../../kit/sketchbook-motion.js" defer></script>
+<script src="bench.js" defer></script>
+<script src="demo.js" defer></script>
+<style>
+  /* Give every fragment on a slide a data-fragment-index: Reveal plays numbered fragments before unnumbered ones. */
+  /* Same deck styles as the brand guidelines deck (index.html at the repo root). */
+  html, body, .reveal-viewport { background: var(--sk-paper); }
+  .reveal { font-family: var(--sk-font-body); color: var(--sk-ink); }
+  .reveal .slides section { font-size: 26px; text-align: left; height: 100%; box-sizing: border-box; padding: 30px 10px 20px; display: flex !important; flex-direction: column; }
+  .reveal .slides section.center { justify-content: center; align-items: center; text-align: center; }
+  .reveal .sk-panel::before { border-width: 4px; }
+  .reveal .sk-bubble::before { border-width: 5px; } .reveal .sk-bubble::after { border-right-width: 5px; border-bottom-width: 5px; }
+  .reveal .progress { color: var(--sk-mustard); height: 5px; }
+  .reveal .controls { color: var(--sk-deep-teal); }
+  .reveal .slide-number { background: transparent; color: var(--sk-deep-teal); font-family: var(--sk-font-label); font-size: 20px; }
+  .kicker { font-family: var(--sk-font-label); color: var(--sk-rust-text); font-size: 1.5em; margin: 0 0 .2em; }
+  .lede { font-size: 1.7em; line-height: 1.3; color: var(--sk-body-text); margin: .4em 0; }
+  .reveal .fragment.custom { transition: none; }
+  .reveal .sk-hl.fragment.custom, .reveal .sk-hl { transition: background-size var(--sk-slow) var(--sk-ease); }
+
+  /* ---- slide-change options. "fade" and "none" are Reveal's own; these two are ours. ---- */
+  /* Paper slide: the old sheet is pushed a little to the side as the new one settles. Small travel, no zoom. */
+  .reveal.tx-paper:not(.overview) .slides > section { transition: transform 420ms var(--sk-ease), opacity 260ms ease !important; }
+  .reveal.tx-paper:not(.overview) .slides > section.past { transform: translateX(-5%) rotate(-1deg) !important; }
+  .reveal.tx-paper:not(.overview) .slides > section.future { transform: translateX(5%) rotate(1deg) !important; }
+  /* Page turn: the old page swings away on its left edge. Big movement: shown so we can see why it is too much. */
+  .reveal.tx-turn:not(.overview) .slides { perspective: 2600px; }
+  .reveal.tx-turn:not(.overview) .slides > section { transform-origin: 0 50%; background: var(--sk-paper); transition: transform 700ms cubic-bezier(.4, 0, .2, 1), opacity 10ms linear 690ms, box-shadow 700ms !important; }
+  .reveal.tx-turn:not(.overview) .slides > section.past { transform: rotateY(-96deg) !important; z-index: 12; box-shadow: 30px 0 40px color-mix(in oklab, var(--sk-ink) 25%, transparent); }
+  .reveal.tx-turn:not(.overview) .slides > section.present { transition: transform 700ms cubic-bezier(.4, 0, .2, 1), opacity 10ms !important; }
+  .reveal.tx-turn:not(.overview) .slides > section.future { transform: none !important; }
+  html.sk-still .reveal .slides > section { transition: none !important; }
+
+  .panelbar { position: fixed; z-index: 40; left: 12px; bottom: 12px; display: flex; gap: .8em; align-items: center; flex-wrap: wrap; font-family: var(--sk-font-label); font-size: 17px; background: color-mix(in oklab, var(--sk-paper) 92%, transparent); border: 2px solid color-mix(in oklab, var(--sk-ink) 30%, transparent); border-radius: 12px; padding: .35em .8em; color: var(--sk-text); }
+  .panelbar a { color: var(--sk-blue-text); text-decoration: none; }
+  .panelbar label { display: inline-flex; gap: .3em; align-items: center; cursor: pointer; }
+  .panelbar input { accent-color: var(--sk-deep-teal); width: 1.1em; height: 1.1em; }
+  .panelbar fieldset { border: 0; margin: 0; padding: 0; display: flex; gap: .8em; align-items: center; }
+  .panelbar legend { float: left; padding: 0 .5em 0 0; color: var(--sk-heading); }
+  .corner { position: absolute; right: 30px; bottom: 26px; }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+  <section class="center">
+    <p class="kicker">Motion demo 4 · a real Reveal deck</p>
+    <h1 class="sk-title" style="font-size:4.6em"><span class="sk-burst"><span class="sk-hl fragment custom" data-fragment-index="0" data-cue="sweep">Check the work</span></span></h1>
+    <p class="lede">Arrow keys, like any deck. Reveal owns the order; each fragment plays one cue.<br>Try the four ways to change slide in the bar below, then try still mode and the overview (Esc).</p>
+    <sk-person who="waver" id="anna" class="corner" style="height:300px"></sk-person>
+    <i class="fragment custom" data-fragment-index="1" data-cue="act" data-for="#anna" data-act="wave"></i>
+  </section>
+
+  <section>
+    <h2 class="sk-section" style="font-size:2.6em;margin:0 0 .6em">Three small steps</h2>
+    <div class="sk-row" style="font-size:1.05em;margin:0 40px">
+      <div class="sk-panel sk-mustard fragment custom" data-cue="appear" data-fragment-index="0">
+        <div class="sk-step"><span class="sk-num">1</span><span class="sk-label">Write the Rule</span></div>
+        <sk-icon name="page-pencil"></sk-icon><p>one behaviour, in <span class="sk-em">plain words</span></p>
+      </div>
+      <sk-arrow class="fragment custom" data-cue="fade" data-fragment-index="1"></sk-arrow>
+      <div class="sk-panel sk-teal fragment custom" data-cue="appear" data-fragment-index="1">
+        <div class="sk-step"><span class="sk-num">2</span><span class="sk-label">Add an Example</span></div>
+        <sk-icon name="sticky-note"></sk-icon><p>a case you can <span class="sk-em" id="hand">check by hand</span></p>
+      </div>
+      <sk-arrow class="fragment custom" data-cue="fade" data-fragment-index="2"></sk-arrow>
+      <div class="sk-panel sk-forest fragment custom" data-cue="appear" data-fragment-index="2">
+        <div class="sk-step"><span class="sk-num">3</span><span class="sk-label">Check the work</span></div>
+        <sk-icon name="checklist" id="check"></sk-icon><p>does the software <span class="sk-em">do that?</span></p>
+      </div>
+    </div>
+    <i class="fragment custom" data-fragment-index="3" data-cue="icon" data-for="#check" data-act="tick"></i>
+    <div style="margin:.4em 18% 0"><sk-arrow kind="loop" class="fragment custom" data-fragment-index="4" data-cue="draw"></sk-arrow></div>
+    <i class="fragment custom" data-fragment-index="5" data-cue="mark" data-for="#hand" data-mark="circle"></i>
+  </section>
+
+  <section>
+    <h2 class="sk-section" style="font-size:2.6em;margin:0 0 .4em">Say what you saw</h2>
+    <div style="display:flex;gap:50px;align-items:flex-end;flex:1;min-height:0;padding:0 50px 30px">
+      <sk-person who="pointer" id="bo" style="height:460px"></sk-person>
+      <div style="flex:1;padding-bottom:150px">
+        <div class="sk-bubble fragment custom" data-cue="pop" data-fragment-index="0" style="--sk-origin:8% 100%;font-size:1.9em">“That didn’t work yet. Here’s <span class="sk-em">what we saw</span>.”</div>
+        <div class="fragment custom" data-cue="appear" data-fragment-index="1" style="display:flex;align-items:center;gap:.8em;font-size:1.7em;margin-top:1.2em">
+          <div class="sk-meter" id="meter" role="progressbar" aria-label="Examples that hold" aria-valuemin="0" aria-valuemax="10" aria-valuenow="3" style="--sk-value:30%;width:11em"></div>
+          <span id="count">3 of 10 Examples hold</span>
+        </div>
+        <i class="fragment custom" data-fragment-index="2" data-cue="fill" data-for="#meter" data-value="70%" data-now="7"></i>
+        <i class="fragment custom" data-fragment-index="2" data-cue="text" data-for="#count" data-text="7 of 10 Examples hold"></i>
+        <i class="fragment custom" data-fragment-index="3" data-cue="act" data-for="#bo" data-act="nod"></i>
+      </div>
+    </div>
+  </section>
+
+  <section class="center">
+    <h1 class="sk-title" style="font-size:3.6em"><span class="sk-hl fragment custom" data-fragment-index="0" data-cue="sweep">What to look for</span></h1>
+    <p class="lede" style="max-width:30em;text-align:left">
+      <b>Fade</b> is what the brand deck uses today, and what we'd keep: the page stays anchored. <b>None</b> is what still mode uses.<br>
+      <b>Paper slide</b> moves the sheet a few percent, with a one-degree tilt.<br>
+      <b>Page turn</b> is the most "sketchbook" and the most movement: on a big screen it is a lot.<br>
+      Go backwards through the deck too. Nothing should replay; everything should be where you left it.<br>
+      Deep links carry the fragment: <a href="#/1/0/3">#/1/0/3</a> opens slide 2 with the ticks on, <a href="#/2/0/2">#/2/0/2</a> opens slide 3 with the meter at 7.
+    </p>
+  </section>
+
+</div></div>
+
+<div class="panelbar">
+  <a href="index.html">‹ All demos</a>
+  <fieldset><legend>Slide change:</legend>
+    <label><input type="radio" name="tx" value="fade" checked> fade</label>
+    <label><input type="radio" name="tx" value="none"> none</label>
+    <label><input type="radio" name="tx" value="paper"> paper slide</label>
+    <label><input type="radio" name="tx" value="turn"> page turn</label>
+  </fieldset>
+  <label><input type="checkbox" id="still"> still mode</label>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const deck = Reveal, el = document.querySelector('.reveal'), root = document.documentElement;
+    SK.reveal(deck);
+    deck.initialize({ width: 1600, height: 900, margin: 0.04, hash: true, slideNumber: 'c/t', transition: 'fade', center: false, pdfSeparateFragments: false });
+    function setTx(v) {
+      el.classList.remove('tx-paper', 'tx-turn');
+      const own = v === 'paper' || v === 'turn';
+      deck._skmTransition = own ? 'none' : v;
+      deck.configure({ transition: SK.isStill() ? 'none' : deck._skmTransition });
+      if (own && !SK.isStill()) el.classList.add('tx-' + v);
+      try { localStorage.setItem('sk-tx', v); } catch (e) {}
+    }
+    const still = document.getElementById('still');
+    document.querySelectorAll('[name=tx]').forEach(r => { r.addEventListener('change', () => setTx(r.value)); r.addEventListener('click', () => r.blur()); });  // blur, so the arrow keys and Esc go back to the deck
+    still.checked = root.classList.contains('sk-still');
+    still.addEventListener('change', () => { still.blur(); SK.setStill(still.checked); setTx(document.querySelector('[name=tx]:checked').value); });
+    deck.on('ready', () => { let v = 'fade'; try { v = localStorage.getItem('sk-tx') || 'fade'; } catch (e) {} const r = document.querySelector(`[name=tx][value=${v}]`); if (r) { r.checked = true; setTx(v); } });
+  });
+</script>
+</body>
+</html>

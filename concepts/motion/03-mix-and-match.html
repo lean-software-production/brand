@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<title>Motion 3 · Mix and match people</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../kit/sketchbook.css">
+<link rel="stylesheet" href="../../kit/sketchbook-motion.css">
+<link rel="stylesheet" href="demo.css">
+<script src="../../kit/sketchbook.js" defer></script>
+<script src="../../kit/sketchbook-motion.js" defer></script>
+<script src="bench.js" defer></script>
+<script src="demo.js" defer></script>
+<style>
+  .bench { display: grid; grid-template-columns: minmax(260px, 1fr) 1.5fr; gap: 1.4em; max-width: 1240px; margin: .6em auto 0; padding: 0 1.4em; align-items: start; }
+  .card { border-radius: 8px; padding: 1.2em 1.4em; box-shadow: 0 2px 0 color-mix(in oklab, var(--sk-ink) 16%, transparent); }
+  .stagebox { display: grid; place-items: end center; min-height: 440px; position: sticky; top: .6em; }
+  .stagebox sk-person { height: 400px; }
+  .opts { display: grid; grid-template-columns: 6.5em 1fr; gap: .55em .8em; align-items: center; }
+  .opts > b { font-family: var(--sk-font-label); font-weight: 400; color: var(--sk-heading); font-size: 1.15em; }
+  .chips { display: flex; flex-wrap: wrap; gap: .4em; }
+  .chip { font: inherit; font-family: var(--sk-font-label); cursor: pointer; background: var(--sk-paper); border: 2px solid color-mix(in oklab, var(--sk-ink) 35%, transparent); border-radius: 1em; padding: .1em .75em; color: var(--sk-text); }
+  .chip[aria-pressed=true] { border-color: var(--sk-deep-teal); background: var(--sk-bubble); box-shadow: inset 0 0 0 1.5px var(--sk-deep-teal); }
+  .chip.sw { width: 1.9em; height: 1.9em; padding: 0; border-radius: 50%; }
+  .chip:focus-visible { outline: 2.5px dashed var(--sk-heading); outline-offset: 3px; }
+  .acts { display: grid; grid-template-columns: repeat(auto-fill, minmax(15em, 1fr)); gap: .5em .9em; margin-top: .4em; }
+  .act { display: flex; gap: .6em; align-items: baseline; }
+  .act button { flex: none; min-width: 5.6em; }
+  .act small { font-size: .92em; line-height: 1.15; }
+  .act small i { color: var(--sk-rust-text); font-style: normal; }
+  h3.tier { grid-column: 1 / -1; font-family: var(--sk-font-label); font-weight: 400; font-size: 1.1em; color: var(--sk-heading); margin: .5em 0 0; }
+  .aim { display: grid; grid-template-columns: 1fr auto; gap: 1em; align-items: end; max-width: 760px; }
+  .aim .lines { font-size: 1.5em; line-height: 1.9; padding-bottom: 3.3em; }
+  .aim .lines span { position: relative; }
+  .aim sk-person { height: 250px; }
+  .act button:disabled { opacity: .35; cursor: default; }
+  h2.lab { font-family: var(--sk-font-label); font-weight: 400; color: var(--sk-heading); font-size: 1.35em; margin: 1em 0 .3em; }
+  .cast { display: flex; justify-content: space-around; align-items: flex-end; gap: .5em; padding: 1em 0 .4em; }
+  .cast sk-person { height: 210px; cursor: pointer; }
+  .poses { display: flex; flex-wrap: wrap; gap: .2em 1em; }
+  .poses figure { margin: 0; text-align: center; font-family: var(--sk-font-label); }
+  .poses sk-person { height: 150px; }
+  pre.snip { font-family: ui-monospace, monospace; font-size: .8em; background: color-mix(in oklab, var(--sk-paper), var(--sk-ink) 5%); padding: .7em .9em; border-radius: 6px; white-space: pre-wrap; margin: .6em 0 0; }
+  @media (max-width: 800px) { .bench { grid-template-columns: 1fr; } .stagebox { position: static; } }
+</style>
+</head>
+<body class="demo-page" data-sk="lab">
+<header class="demo-top"><a href="index.html">‹ All demos</a><h1>3 · Mix and match people</h1>
+  <p>One body. Choose a look, then try the actions that fit what the person is holding.</p></header>
+
+<div class="bench">
+  <div class="card sk-paper stagebox" id="stagebox"></div>
+  <div class="card sk-paper">
+    <div class="opts">
+      <b>Start from</b><div class="chips" data-k="who"></div>
+      <b>Hair</b><div class="chips" data-k="hair"></div>
+      <b>Top</b><div class="chips" data-k="top"></div>
+      <b>Holding</b><div class="chips" data-k="prop"></div>
+      <b>Extras</b><div class="chips"><button class="chip" data-t="glasses" aria-pressed="false">glasses</button><button class="chip" data-t="headphones" aria-pressed="false">headphones</button><button class="chip" data-t="flip" aria-pressed="false">face the other way</button></div>
+    </div>
+    <h2 class="lab">Actions</h2>
+    <div class="acts" id="acts"></div>
+    <pre class="snip" id="snip"></pre>
+  </div>
+</div>
+
+<div class="bench" style="grid-template-columns:1fr">
+  <div class="card sk-paper">
+    <h2 class="lab" style="margin-top:0">The same action on everyone</h2>
+    <p style="margin:0">Press an action above and the whole cast does it, a beat apart. Click one person to load them into the bench.</p>
+    <div class="cast" id="cast">
+      <sk-person who="waver"></sk-person><sk-person who="learner"></sk-person><sk-person who="coffee"></sk-person><sk-person who="pointer"></sk-person><sk-person who="explainer"></sk-person>
+    </div>
+    <div class="demo-hud" style="justify-content:flex-start;padding-left:0"></div>
+  </div>
+  <div class="card sk-paper">
+    <h2 class="lab" style="margin-top:0">A point is only worth it when it lands on something</h2>
+    <p style="margin:0 0 .6em">The figure stands at the edge and points at one real line. Then flip the figure: the same gesture now sends the eye off the page. Place a pointing figure so its hand leads back into the slide.</p>
+    <div class="aim sk-paper"><div class="lines"><div>Write the Rule in plain words.</div><div><span id="aimline">Add an Example you can check by hand.</span></div><div>Check the work.</div></div><div id="aimbox"></div></div>
+    <p><button class="sk-btn" style="font-size:1em" id="aimgo">point at the line</button><button class="sk-btn sk-secondary" style="font-size:1em" id="aimflip">flip the figure</button></p>
+  </div>
+  <div class="card sk-paper">
+    <h2 class="lab" style="margin-top:0">A pose is a handful of numbers</h2>
+    <p style="margin:0 0 .4em">Each still below is one named pose. An action is a short run of poses, redrawn 12 times a second so it reads as drawn frames, not a smooth glide. A new pose is one line; a new action is a few.</p>
+    <div class="poses" id="poses"></div>
+  </div>
+</div>
+
+<section class="demo-notes">
+  <h2>What this shows</h2>
+  <p>The review said named groups alone are not enough: poses have to be drawn for the action. So here the arm is drawn fresh for every frame from two curve handles and a wrist, which keeps the chunky outline, the paper and the wash together and avoids seams at the shoulder. Because the wobble stays put while the arm moves through it, only the moving part shimmers. The rest of the figure is perfectly still.</p>
+  <h2>Options to decide</h2>
+  <ul>
+    <li><b>Awkward pairings.</b> There is one gesturing arm, and it is the one that holds the mug or the book. So wave, point, idea, cheer, shrug and think are switched off while the hand is full, and sip and turn page need their prop. The cast row skips anyone who can't do the action.</li>
+    <li><b>Which actions make the kit.</b> The review went through all 13 actions on all five people, at 150 px tall and flipped. Its shortlist: wave, point, point low and nod, with sip as an occasional break cue. The rest stay on the bench with the reason beside each. Say if one of them is worth rescuing. <b>Since the instructors' feedback:</b> the shrug has been redrawn and the old pose renamed "whoa"; see <a href="13-shrug-and-character-rules.html">demo 13</a> for that and the rules for characters.</li>
+    <li><b>Character variety.</b> Every action here works on every look, because there is still one body. New bodies (see <span class="demo-code">TODO.md</span>) would each need their own arm handles, so it is cheaper to agree the bodies first.</li>
+    <li><b>Where poses live.</b> This demo draws in the browser. For the kit, the same numbers could live in <span class="demo-code">src/characters.py</span> so the still SVGs and the moving ones come from one source.</li>
+  </ul>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const S = SK, $ = (s, r) => (r || document).querySelector(s);
+  const PAL = { teal: '#039695', forest: '#4a7d4b', coral: '#f76c37', mustard: '#eea306', blue: '#1f78a8', rust: '#D6631C' };
+  const state = { who: 'waver', hair: null, top: null, prop: null, glasses: null, headphones: null, flip: false };
+  const choices = { who: Object.keys(S.WHO), hair: ['short', 'long', 'bun', 'bald', 'curly'], top: Object.keys(PAL), prop: ['none', 'mug', 'book'] };
+  let fig;
+  const spec = () => Object.assign({}, S.WHO[state.who]);
+  function attrs() {
+    const base = spec(), a = [`who="${state.who}"`];
+    if (state.hair && state.hair !== base.hair) a.push(`hair="${state.hair}"`);
+    if (state.top && PAL[state.top] !== base.top) a.push(`top="${PAL[state.top]}"`);
+    if (state.prop && state.prop !== (base.prop || 'none')) a.push(`prop="${state.prop}"`);
+    if (state.glasses != null && state.glasses !== !!base.glasses) a.push(`glasses="${state.glasses ? 'yes' : 'no'}"`);
+    if (state.headphones != null && state.headphones !== !!base.headphones) a.push(`headphones="${state.headphones ? 'yes' : 'no'}"`);
+    if (state.flip) a.push('flip');
+    return a.join(' ');
+  }
+  // Awkward pairings: an action that needs a free hand is off while the hand is full.
+  const FREE_HAND = ['wave', 'point', 'pointLow', 'idea', 'cheer', 'shrug', 'think'];
+  const fits = (a, prop) => a === '_relax' || (a === 'sip' ? prop === 'mug' : a === 'turnPage' ? prop === 'book' : !(FREE_HAND.includes(a) && (prop === 'mug' || prop === 'book')));
+  let lastAct = 'wave', queued = [];
+  function build() {
+    $('#stagebox').innerHTML = `<sk-person id="fig" ${attrs()}></sk-person>`;
+    fig = $('#fig');
+    const base = spec(), cur = { who: state.who, hair: state.hair || base.hair, top: state.top || Object.keys(PAL).find(k => PAL[k] === base.top.toLowerCase()), prop: state.prop || base.prop || 'none' };
+    document.querySelectorAll('.chips[data-k] .chip').forEach(c => c.setAttribute('aria-pressed', cur[c.parentNode.dataset.k] === c.dataset.v));
+    for (const t of ['glasses', 'headphones']) $(`[data-t=${t}]`).setAttribute('aria-pressed', state[t] != null ? state[t] : !!base[t]);
+    $('[data-t=flip]').setAttribute('aria-pressed', state.flip);
+    const prop = cur.prop;
+    if (!fits(lastAct, prop)) lastAct = prop === 'mug' ? 'sip' : prop === 'book' ? 'turnPage' : 'wave';  // never offer a pairing that is switched off
+    document.querySelectorAll('#acts button').forEach(b => { b.disabled = !fits(b.dataset.a, prop); });
+    snip();
+  }
+  function snip() { $('#snip').textContent = `<sk-person id="anna" ${attrs()}></sk-person>\n\n<!-- on step 2 of the slide -->\n<i data-step="2" data-cue="act" data-for="#anna" data-act="${lastAct}"></i>\n\n// or from script\nanna.play("${lastAct}")`; }
+  for (const k in choices) {
+    const host = $(`.chips[data-k=${k}]`);
+    host.innerHTML = choices[k].map(v => k === 'top' ? `<button class="chip sw" data-v="${v}" style="background:${PAL[v]}" aria-label="${v}" title="${v}"></button>` : `<button class="chip" data-v="${v}">${v}</button>`).join('');
+    host.addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; if (k === 'who') Object.assign(state, { who: b.dataset.v, hair: null, top: null, prop: null, glasses: null, headphones: null }); else state[k] = b.dataset.v; build(); });
+  }
+  document.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => { const t = b.dataset.t, on = b.getAttribute('aria-pressed') !== 'true'; state[t] = on; build(); }));
+  const actRow = ([k, a]) => `<div class="act"><button class="sk-btn sk-secondary" style="font-size:1em" data-a="${k}">${k === 'turnPage' ? 'turn page' : k === 'pointLow' ? 'point low' : k}</button><small>${a.about}${a.why ? ' <i>' + a.why + '</i>' : ''}</small></div>`;
+  const tier = t => Object.entries(S.PERSON_ACTIONS).filter(([, a]) => a.tier === t).map(actRow).join('');
+  $('#acts').innerHTML = '<h3 class="tier">In the kit</h3>' + tier('kit') +
+    '<h3 class="tier">Not in the kit, with the reason</h3>' + tier('bench') +
+    '<div class="act"><button class="sk-btn" style="font-size:1em" data-a="_relax">relax</button><small>Back to the starting pose.</small></div>';
+  $('#acts').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.disabled) return;
+    const a = b.dataset.a, cast = Array.from(document.querySelectorAll('#cast sk-person'));
+    queued.forEach(clearTimeout); queued = [];   // a new choice cancels anyone still waiting their turn
+    if (a === '_relax') { fig.relax(); cast.forEach(p => p.relax()); return; }
+    lastAct = a; snip(); fig.play(a);
+    cast.forEach((p, i) => queued.push(setTimeout(() => { if (fits(a, p.spec.prop || 'none')) p.play(a); }, SK.isStill() ? 0 : 180 + i * 140)));
+  });
+  $('#cast').addEventListener('click', e => { const p = e.target.closest('sk-person'); if (!p) return; Object.assign(state, { who: p.getAttribute('who'), hair: null, top: null, prop: null, glasses: null, headphones: null }); build(); window.scrollTo({ top: 0, behavior: SK.isStill() ? 'auto' : 'smooth' }); });
+  $('#poses').innerHTML = Object.keys(S.POSES).map((k, i) => { const who = k === 'sip' || k === 'hold' ? 'coffee' : k === 'read' ? 'learner' : Object.keys(S.WHO)[i % 5]; const prop = k === 'sip' || k === 'hold' || k === 'read' ? '' : 'prop="none"'; return `<figure><sk-person who="${who}" ${prop} pose="${k}"></sk-person><figcaption>${k}</figcaption></figure>`; }).join('');
+  // pointing at a real line, and the same figure flipped
+  let aimFlip = true;
+  const aimBuild = () => { $('#aimbox').innerHTML = `<sk-person who="explainer" id="aimfig" ${aimFlip ? 'flip' : ''}></sk-person>`; SK.unmark($('#aimline')); };
+  $('#aimgo').addEventListener('click', async () => { const f = $('#aimfig'); SK.unmark($('#aimline')); f.reset(); await f.play('point'); if (aimFlip) SK.mark($('#aimline'), 'underline', { colour: 'coral' }); });
+  $('#aimflip').addEventListener('click', () => { aimFlip = !aimFlip; aimBuild(); $('#aimfig').play('point'); });
+  aimBuild();
+  build();
+});
+</script>
+</body>
+</html>
