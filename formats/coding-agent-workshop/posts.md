@@ -24,7 +24,7 @@ Why would you want to build your own coding agent? Because you use them every da
 
 By the end you'll have a hand-built coding agent that can solve a bowling kata, and you'll be able to confidently explain to anyone how compaction, tools, skills and other coding agent features work.
 
-7 hours to go.
+8 hours to go.
 
 Paying your own way? Use code SELF-FUNDED for 50% off: https://leansoftware.ai/go/coding-agent-self-funded
 
