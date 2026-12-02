@@ -2,13 +2,31 @@
 
 ## 1. Classic yak shave
 
-Classic yak shave: I need to write some code. But first I need a coding agent to write it for me. But first I need to build the coding agent. So here I am, writing code.
+Building your own coding agent? Classic yak shave!
 
-Steven Diamante and I are doing exactly this in our Build Your Own Coding Agent workshop. We'll start with a model call, then add conversation history, tools and checks until it can do real work.
+Why would you want to build your own coding agent? Because you use them every day, and you should know how they work. Here's what we'll do:
 
-At least this yak shave has a point: you'll understand what the coding agent you use every day is actually doing.
+1. 📞 Make one model call and print the answer.
+2. 🔁 Put that call in a prompt-and-reply loop.
+3. 🧠 Keep the conversation so it remembers what you said.
+4. 📖 Give it a tool to read a file.
+5. 🔎 Log each request so you can see what it did.
+6. 🧰 Handle more than one tool call at a time.
+7. ♻️ Keep calling tools until it has an answer.
+8. ✏️ Let it edit a file.
+9. 💻 Let it run commands and read the results.
+10. 📋 Give it working habits in a system prompt.
+11. 🌍 Make it a command you can run in any project.
+12. 🛑 Add guardrails that allow, ask or deny risky calls.
+13. 🗂 Teach it your project's rules with AGENTS.md.
+14. 🎒 Load skills only when it needs them.
+15. 👥 Give it a fresh subagent to hand work to.
 
-https://leansoftware.ai/go/coding-agent-self-funded (50% off if you're paying your own way)
+By the end you'll have a hand-built coding agent that can solve a bowling kata, and you'll be able to confidently explain to anyone how compaction, tools, skills and other coding agent features work.
+
+[X] hours to go.
+
+Paying your own way? Use code SELF-FUNDED for 50% off: https://leansoftware.ai/go/coding-agent-self-funded
 
 ## 2. Hand-code like it's 2025
 
