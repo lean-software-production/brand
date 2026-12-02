@@ -2,11 +2,13 @@
 
 ## 1. Classic yak shave
 
-Classic yak shave: before I can write any code, I need to build a coding agent to write the code.
+Classic yak shave: I need to write some code. But first I need a coding agent to write it for me. But first I need to build the coding agent. So here I am, writing code.
 
-So that's what we're doing at our coding agent workshop. We'll build one by hand, find out how it works, and then let it have a go.
+Steven Diamante and I are doing exactly this in our Build Your Own Coding Agent workshop. We'll start with a model call, then add conversation history, tools and checks until it can do real work.
 
-The original task can wait a little longer. [Workshop link]
+At least this yak shave has a point: you'll understand what the coding agent you use every day is actually doing.
+
+https://leansoftware.ai/go/coding-agent-self-funded (50% off if you're paying your own way)
 
 ## 2. Hand-code like it's 2025
 
