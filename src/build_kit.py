@@ -112,7 +112,9 @@ def svg_uri(svg):
 
 def filt(fid, freq, scale, region="-20 -20 2000 2000", blur=None):
     x, y, w, h = region.split()
-    extra = f'<feGaussianBlur stdDeviation="{blur}"/>' if blur else ""
+    # Displacement creates a pixel edge. Smooth the ink at the SVG's own scale
+    # so small icons retain their wobble without a staircase outline.
+    extra = f'<feGaussianBlur stdDeviation="{blur if blur is not None else 0.45}"/>'
     return (f'<filter id="{fid}" filterUnits="userSpaceOnUse" x="{x}" y="{y}" width="{w}" height="{h}">'
             f'<feTurbulence type="fractalNoise" baseFrequency="{freq}" numOctaves="2" seed="3"/>'
             f'<feDisplacementMap in="SourceGraphic" scale="{scale}"/>{extra}</filter>')
@@ -124,9 +126,9 @@ WASH = ('<filter id="sk-wash" filterUnits="userSpaceOnUse" x="-50" y="-50" width
 # ------------------------------------------------ page-level filter defs (for CSS chunks)
 # CSS chunks use filter:url(#sk-...) on pseudo-elements; sketchbook.js injects these once per page.
 PAGE_DEFS = ('<svg id="sk-defs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'
-             '<filter id="sk-wobble" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>'
-             '<filter id="sk-wobble-soft" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="8"/><feDisplacementMap in="SourceGraphic" scale="5.5"/></filter>'
-             '<filter id="sk-wobble-line" filterUnits="userSpaceOnUse" x="-100" y="-100" width="3000" height="3000"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>'
+             '<filter id="sk-wobble" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3.5"/><feGaussianBlur stdDeviation="0.45"/></filter>'
+             '<filter id="sk-wobble-soft" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="8"/><feDisplacementMap in="SourceGraphic" scale="5.5"/><feGaussianBlur stdDeviation="0.45"/></filter>'
+             '<filter id="sk-wobble-line" filterUnits="userSpaceOnUse" x="-100" y="-100" width="3000" height="3000"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3.5"/><feGaussianBlur stdDeviation="0.45"/></filter>'
              '<marker id="sk-head" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="context-stroke" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></marker>'
              '</defs></svg>')
 open(os.path.join(KIT, "sketchbook.js"), "w").write(

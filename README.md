@@ -14,6 +14,8 @@ We design for light mode only: ink text on a paper page. The [bb theme](bb-theme
 
 Keep drawings easy to read at small sizes. Objects can overlap, but the object in front must hide the outlines behind it. Avoid visible lines crossing through another object; simplify the composition if the overlap gets cluttered.
 
+Wobbly ink should have smooth edges at its intended display size. The kit softens the displaced outline slightly so the hand-drawn line does not look pixelated.
+
 ## Motion
 
 A little movement, used the way a teacher uses a pen: to point at one idea at the moment you say it. Agreed on 30 November 2026, after David, Matt and Aldric each reviewed the first sketches.

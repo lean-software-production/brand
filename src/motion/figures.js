@@ -23,7 +23,7 @@
     const r = region.split(' ');
     return `<filter id="${id}" filterUnits="userSpaceOnUse" x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}">` +
       `<feTurbulence type="fractalNoise" baseFrequency="${freq}" numOctaves="2" seed="${seed || 3}"/>` +
-      `<feDisplacementMap in="SourceGraphic" scale="${scale}"/></filter>`;
+      `<feDisplacementMap in="SourceGraphic" scale="${scale}"/><feGaussianBlur stdDeviation="0.45"/></filter>`;
   }
   function wash(id, region) {
     const r = region.split(' ');
