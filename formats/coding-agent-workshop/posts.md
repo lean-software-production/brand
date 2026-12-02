@@ -1,17 +1,17 @@
-# Coding agent workshop: two post drafts
+# Coding agent workshop posts
 
-## The yak shave
+## 1. Classic yak shave
 
-Classic yak shave: I need to fix a tiny bug. But first, I need a coding agent. Six hours later, the agent has a name and the bug is still there.
+Classic yak shave: before I can write any code, I need to build a coding agent to write the code.
 
-In our coding agent workshop, we'll build an agent ourselves and see what it takes to make one useful. [Workshop link]
+So that's what we're doing at our coding agent workshop. We'll build one by hand, find out how it works, and then let it have a go.
 
-Image: `yak-shave.png`. Alt text: Three-panel comic. A developer wants to fix a tiny bug, builds a friendly robot coding agent first, and proudly names it Bug. The original bug is still there.
+The original task can wait a little longer. [Workshop link]
 
-## Hand-coding like it's 2025
+## 2. Hand-code like it's 2025
 
 We're going to hand-code like it's 2025!
 
-In our coding agent workshop, we'll build the agent ourselves. It's a good way to understand what it's doing when we eventually let it near our code. [Workshop link]
+A coding agent, that is. At our workshop, we'll build one ourselves. It's a good way to understand what you're handing over when you ask an agent to write code for you.
 
-Image: `hand-code.png`. Alt text: Three-panel comic set in a Museum of Coding. A guide introduces a 2025 developer at a laptop. A robot asks, “They moved the keys themselves?”
+Come build one with us. [Workshop link]
