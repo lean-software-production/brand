@@ -29,6 +29,7 @@ Without `sketchbook.js`, outlines, badges and bubbles lose their wobble (Chrome)
 | Panel wash | Add `sk-wash` to a panel: `<div class="sk-panel sk-teal sk-wash">`. A pale wash of the accent mixed with the page, about 9%. |
 | Highlighter anywhere | `<span class="sk-hl">…</span>` on a phrase, or `<div class="sk-hl">…</div>` on a whole row. Add `sk-sweep` to sweep it in once. The sweep is off for people who ask for less motion. |
 | Tick | `<span class="sk-tick" role="img" aria-label="done"></span>`. A hand-drawn tick, the size of the text around it, in forest. Set `color` to change it. |
+| Long-form text | `<article class="sk-longform">…</article>` around the body of a page meant to be read through, such as a blog post. Paragraphs and lists use Lora; headings keep the Sketchbook lettering; bubbles, panels and buttons inside keep Patrick Hand. |
 | Buttons | `<button class="sk-btn">Start →</button>` for the one main action. `<button class="sk-btn sk-secondary">…</button>` for the others. |
 | Progress meter | `<div class="sk-meter" role="progressbar" aria-valuenow="3" aria-valuemax="10" style="--sk-value:30%"></div>`. The fill takes the accent. Always put the count in words next to it. |
 

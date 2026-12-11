@@ -321,6 +321,12 @@
   },
   {
     "kind": "piece",
+    "name": "Long-form text",
+    "about": "For pages meant to be read through, such as blog posts. Wrap the article body in .sk-longform: paragraphs and lists switch to Lora, headings stay in the Sketchbook lettering, and bubbles, panels and buttons inside it keep Patrick Hand.",
+    "html": "<div class=\"sk-longform\" style=\"font-size:1.1em\">\n  <h3 style=\"font-size:1.5em;margin:0 0 .3em\">Reality meets the dark factory</h3>\n  <p style=\"margin:0\">To say the dark factory is a lie is not to say we cannot build highly automated software factories. We can. We have. And yet, even the most careful factory eventually hits a snag.</p>\n</div>"
+  },
+  {
+    "kind": "piece",
     "name": "Buttons",
     "about": ".sk-btn is the one main action on a screen: deep teal with paper lettering. Add .sk-secondary for the others: an ink outline.",
     "html": "<button class=\"sk-btn\" type=\"button\">Start the course →</button>\n<button class=\"sk-btn sk-secondary\" type=\"button\">Use a different project</button>"
@@ -864,5 +870,11 @@
     "name": "Patrick Hand",
     "css": "var(--sk-font-body)",
     "about": "Sentences and captions."
+  },
+  {
+    "kind": "font",
+    "name": "Lora",
+    "css": "var(--sk-font-longform)",
+    "about": "Paragraphs on pages meant to be read through, such as blog posts. Use it through .sk-longform."
   }
 ]

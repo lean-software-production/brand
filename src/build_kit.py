@@ -24,6 +24,7 @@ TOKENS = {
         "title": "'Luckiest Guy', 'Patrick Hand SC', cursive",
         "label": "'Patrick Hand SC', 'Patrick Hand', cursive",
         "body": "'Patrick Hand', 'Comic Sans MS', cursive",
+        "longform": "'Lora', Georgia, serif",
     },
     "line": {"thin": "3px", "chunky": "5px"},
     "wobble": {
@@ -55,6 +56,7 @@ FONT_ABOUT = {
     "title": ("Luckiest Guy", "Big titles only, always in capitals."),
     "label": ("Patrick Hand SC", "Step labels and section headings."),
     "body": ("Patrick Hand", "Sentences and captions."),
+    "longform": ("Lora", "Paragraphs on pages meant to be read through, such as blog posts. Use it through .sk-longform."),
 }
 assert set(COLOUR_ABOUT) == set(C) and set(FONT_ABOUT) == set(TOKENS["font"]), "every colour and font needs a line in COLOUR_ABOUT / FONT_ABOUT"
 INK = C["ink"]
@@ -173,7 +175,7 @@ ACCENTS = [("mustard", "var(--sk-ink-title)"), ("teal", "var(--sk-ink-title)"), 
            ("blue", "#fff"), ("rust", "var(--sk-ink-title)"), ("deep-teal", "#fff")]
 modifiers = "\n".join(f".sk-{c} {{ --sk-accent: var(--sk-{c}); --sk-accent-text: var(--sk-{c}-text); --sk-on-accent: {on}; }}" for c, on in ACCENTS)
 css = f"""/* Sketchbook kit: tokens + reusable chunks. Spec: README.md. Also include sketchbook.js (wobble filters). */
-@import url("https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Patrick+Hand&family=Patrick+Hand+SC&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Lora:ital,wght@0,400;0,600;1,400&family=Patrick+Hand&family=Patrick+Hand+SC&display=swap");
 
 /* Palette and fonts. The roles below point at them. */
 :root {{
@@ -181,6 +183,7 @@ css = f"""/* Sketchbook kit: tokens + reusable chunks. Spec: README.md. Also inc
   --sk-font-title: {F["title"]};
   --sk-font-label: {F["label"]};
   --sk-font-body: {F["body"]};
+  --sk-font-longform: {F["longform"]};
   --sk-line-thin: 3px;
   --sk-line-chunky: 5px;
 }}
@@ -338,6 +341,13 @@ css = f"""/* Sketchbook kit: tokens + reusable chunks. Spec: README.md. Also inc
 .sk-row {{ display: flex; align-items: stretch; gap: .25em; }}
 .sk-row > .sk-panel {{ flex: 1 1 0; min-width: 0; }}
 
+/* ---------- long-form reading: paragraphs in Lora, the sketchbook stays in the headings ---------- */
+.sk-longform {{ font-family: var(--sk-font-longform); font-size: 1.05em; line-height: 1.7; color: var(--sk-text); }}
+.sk-longform :is(p, ul, ol) {{ max-width: 36em; }}
+.sk-longform :is(h1, h2, h3, h4) {{ font-family: var(--sk-font-label); font-weight: 400; color: var(--sk-heading); line-height: 1.15; }}
+.sk-longform strong {{ font-weight: 600; color: var(--sk-ink-title); }}
+.sk-longform :is(.sk-bubble, .sk-panel, .sk-btn, .sk-ribbon) {{ font-family: var(--sk-font-body); }}
+
 /* ---------- small helpers ---------- */
 .sk-arrow {{ width: 1.6em; flex: none; align-self: center; }}
 .sk-arrow :is(line, path) {{ stroke: var(--sk-connector); }}
@@ -466,6 +476,8 @@ SNIPPETS = [
     ("Tick", "A hand-drawn tick for something done or passing. It takes the size of the text around it, and the forest text colour; set <code>color</code> to change it. Give it a label when it stands alone.",
      '<p style="font-size:1.4em;margin:0"><span class="sk-tick" role="img" aria-label="done"></span> Three Examples hold.</p>\n'
      '<p style="font-size:2.6em;margin:0"><span class="sk-tick" role="img" aria-label="passing"></span></p>'),
+    ("Long-form text", "For pages meant to be read through, such as blog posts. Wrap the article body in <code>.sk-longform</code>: paragraphs and lists switch to Lora, headings stay in the Sketchbook lettering, and bubbles, panels and buttons inside it keep Patrick Hand.",
+     '<div class="sk-longform" style="font-size:1.1em">\n  <h3 style="font-size:1.5em;margin:0 0 .3em">Reality meets the dark factory</h3>\n  <p style="margin:0">To say the dark factory is a lie is not to say we cannot build highly automated software factories. We can. We have. And yet, even the most careful factory eventually hits a snag.</p>\n</div>'),
     ("Buttons", "<code>.sk-btn</code> is the one main action on a screen: deep teal with paper lettering. Add <code>.sk-secondary</code> for the others: an ink outline.",
      '<button class="sk-btn" type="button">Start the course →</button>\n<button class="sk-btn sk-secondary" type="button">Use a different project</button>'),
     ("Progress meter", "A wobbly bar. Set <code>--sk-value</code> from 0% to 100%; the fill takes the accent, so a colour modifier changes it. Put the count in words next to it.",

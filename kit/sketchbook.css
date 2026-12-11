@@ -1,5 +1,5 @@
 /* Sketchbook kit: tokens + reusable chunks. Spec: README.md. Also include sketchbook.js (wobble filters). */
-@import url("https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Patrick+Hand&family=Patrick+Hand+SC&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Lora:ital,wght@0,400;0,600;1,400&family=Patrick+Hand&family=Patrick+Hand+SC&display=swap");
 
 /* Palette and fonts. The roles below point at them. */
 :root {
@@ -21,6 +21,7 @@
   --sk-font-title: 'Luckiest Guy', 'Patrick Hand SC', cursive;
   --sk-font-label: 'Patrick Hand SC', 'Patrick Hand', cursive;
   --sk-font-body: 'Patrick Hand', 'Comic Sans MS', cursive;
+  --sk-font-longform: 'Lora', Georgia, serif;
   --sk-line-thin: 3px;
   --sk-line-chunky: 5px;
 }
@@ -200,6 +201,13 @@
 /* ---------- step row: equal-width panels with arrows between ---------- */
 .sk-row { display: flex; align-items: stretch; gap: .25em; }
 .sk-row > .sk-panel { flex: 1 1 0; min-width: 0; }
+
+/* ---------- long-form reading: paragraphs in Lora, the sketchbook stays in the headings ---------- */
+.sk-longform { font-family: var(--sk-font-longform); font-size: 1.05em; line-height: 1.7; color: var(--sk-text); }
+.sk-longform :is(p, ul, ol) { max-width: 36em; }
+.sk-longform :is(h1, h2, h3, h4) { font-family: var(--sk-font-label); font-weight: 400; color: var(--sk-heading); line-height: 1.15; }
+.sk-longform strong { font-weight: 600; color: var(--sk-ink-title); }
+.sk-longform :is(.sk-bubble, .sk-panel, .sk-btn, .sk-ribbon) { font-family: var(--sk-font-body); }
 
 /* ---------- small helpers ---------- */
 .sk-arrow { width: 1.6em; flex: none; align-self: center; }

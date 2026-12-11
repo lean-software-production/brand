@@ -5,7 +5,7 @@ Parts of a brand guideline we haven't worked through yet. Each needs a person to
 - [ ] **Logo.** There isn't one yet. Do we need a mark or wordmark, and where does it go (slides, website, social)?
 - [ ] **Type scale and callouts.** Heading sizes, and styles for pull quotes, tips and warnings, and links.
 - [ ] **Code and terminal blocks.** Probably important, since we teach coding. How does code look on paper?
-- [ ] **Website pieces.** Sign-up forms, and page and blog layouts. (Buttons are in the kit.)
+- [ ] **Website pieces.** Sign-up forms, and page and blog layouts. (Buttons and long-form body text are in the kit.)
 - [ ] **Photos.** Do we ever use them? If so, how do they sit next to the drawings?
 - [ ] **Formats.** Templates for social posts and course thumbnails.
 - [ ] **Character variety.** Every person is the same body with different hair, colours and props, so they risk all looking alike, which fights *whimsical*. Add three or four bodies (e.g. tall, short and round, a child, someone sitting) and more poses (leaning, walking, arms crossed).

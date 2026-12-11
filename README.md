@@ -8,6 +8,8 @@
 
 Titles use black marker capitals in Luckiest Guy on a pale-yellow highlighter swash, with burst tick marks; headings and step labels use Patrick Hand SC, and body text uses Patrick Hand. Use the [kit's colours and fonts](kit/README.md#tokens) rather than inventing new ones.
 
+**Long-form reading.** On pages meant to be read through, such as blog posts and longer articles, paragraphs, lists and footnotes use Lora, a calm serif with gently brushed curves. Handwriting tires the eye over a long read, and *wise* means the words should be easy to follow. Titles, headings, pull quotes, bylines, buttons and drawings keep the Sketchbook lettering, so the page still looks like ours. Short copy everywhere else (slides, panels, the homepage) stays in Patrick Hand. Use the kit's `.sk-longform` class. Agreed on 11 December 2026, by Aldric.
+
 We design for light mode only: ink text on a paper page. The [bb theme](bb-theme/sketchbook/theme.css) stays light even when bb is set to dark mode.
 
 **Accessibility.** Body text needs a contrast of at least 4.5:1 against what's behind it. Ours is 11.4:1 on paper. Put white numerals only on blue and forest (4.9:1), and ink numerals on mustard, coral and teal. White on those fails (2.1, 2.9 and 3.6:1). Mustard, coral and teal are not text colours on paper (2.0, 2.8 and 3.5:1). For text, mix them with ink: at least 45% ink for mustard and coral, and 30% for teal. The kit's `-text` colours already follow these rules. Never let colour carry meaning alone: a progress meter always has its count in words next to it.
