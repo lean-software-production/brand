@@ -594,7 +594,7 @@ chars = "\n".join(figure(f"characters/{n}.svg", CHAR_ABOUT[n], ' class="char"') 
 
 gallery = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sketchbook Kit</title>
+<title>Sketchbook Kit</title><link rel="icon" type="image/svg+xml" href="../favicon.svg"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="sketchbook.css">
 <link rel="stylesheet" href="sketchbook-motion.css">
 <script src="sketchbook.js" defer></script>

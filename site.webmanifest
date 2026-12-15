@@ -1,0 +1,12 @@
+{
+  "name": "Lean Software Production",
+  "short_name": "LSP",
+  "description": "Teaching engineers to use AI while preserving human agency.",
+  "icons": [
+    {"src": "assets/logo/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "assets/logo/icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ],
+  "theme_color": "#FCF9F3",
+  "background_color": "#FCF9F3",
+  "display": "browser"
+}

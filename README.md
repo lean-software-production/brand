@@ -8,6 +8,12 @@
 
 Titles use black marker capitals in Luckiest Guy on a pale-yellow highlighter swash, with burst tick marks; headings and step labels use Patrick Hand SC, and body text uses Patrick Hand. Use the [kit's colours and fonts](kit/README.md#tokens) rather than inventing new ones.
 
+## Logo
+
+The approved logo for now is the **Sketchbook robot head**, taken from the existing robot icon. Use the [transparent SVG](assets/logo/robot-head.svg) beside the name “Lean Software Production” for headers and course material. Keep the blue face, pale-yellow eyes, coral antenna and ink outline together; do not recolour or redraw it. The [pale-yellow square](favicon.svg) is for favicons and avatars. Its exports include [favicon.ico](favicon.ico), [Apple touch icon](apple-touch-icon.png), [192 px](assets/logo/icon-192.png) and [512 px](assets/logo/icon-512.png) app icons, and a [social avatar](assets/logo/social-avatar.png). The 16, 32 and 48 px PNGs are in [assets/logo/](assets/logo/).
+
+The robot represents the AI tool in our teaching. People choose what matters and use AI to extend the reach of their decisions. The logo is a current choice, not a change to the kit's robot design. Rebuild the exports with `python3 src/build_robot_head_concept.py` (requires `rsvg-convert`).
+
 **Long-form reading.** On pages meant to be read through, such as blog posts and longer articles, paragraphs, lists and footnotes use Lora, a calm serif with gently brushed curves. Handwriting tires the eye over a long read, and *wise* means the words should be easy to follow. Titles, headings, pull quotes, bylines, buttons and drawings keep the Sketchbook lettering, so the page still looks like ours. Short copy everywhere else (slides, panels, the homepage) stays in Patrick Hand. Use the kit's `.sk-longform` class. Agreed on 11 December 2026, by Aldric.
 
 We design for light mode only: ink text on a paper page. The [bb theme](bb-theme/sketchbook/theme.css) stays light even when bb is set to dark mode.
@@ -60,6 +66,7 @@ We sound like a friendly, experienced colleague sitting next to you.
 
 - [Brand guidelines deck](index.html): open in a browser and use the arrow keys. Published to GitHub Pages on every push to `main`.
 - [Sketchbook kit](kit/): reusable CSS, icons, characters and motion. [Browse the gallery](kit/index.html) or [read how to use it](kit/README.md).
+- [Logo assets](assets/logo/): approved robot head and icons for browsers, home screens and social profiles.
 - [bb theme](bb-theme/sketchbook/theme.css): the brand's paper, ink, teal and handwriting for the bb app. Copy `bb-theme/sketchbook/` into the folder `bb theme dir` prints, then run `bb theme set sketchbook`.
 - [Software factory hero concepts](concepts/software-factory/index.html): three homepage illustration directions, with SVG and PNG downloads. The selected open workshop has [three further variations](concepts/software-factory/workshop-variations/index.html).
 - [Zoom waiting-room welcome](formats/zoom-waiting-room/welcome.jpg): a generic welcome with the recording warning, 1600 × 800. Upload the JPG; Zoom rejected the PNG. Edit [welcome.html](formats/zoom-waiting-room/welcome.html) and export it again at 2× to change it.
